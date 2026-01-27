@@ -136,7 +136,3 @@ Visual breakdowns showing:
 - **Check regularly**: Monitor your usage to understand your patterns
 - **Export important conversations**: Keep records of valuable interactions
 - **Review storage**: Clean up unused datasets to manage storage
-
-## For Tenant Admins
-
-Tenant Admins have access to additional Observability features including organization-wide analytics, access logs, and billing information. See [Tenant Admin Observability](Tenant-Admin-Observability) for details.

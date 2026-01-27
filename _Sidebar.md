@@ -36,4 +36,4 @@
 ### Tenant Admin
 * [Tenant Admin](Tenant-Admin)
   * [Managing Users](Tenant-Admin-Users)
-  * [Observability (Admin)](Tenant-Admin-Observability)
+  * [Tenant Admin Observability](Tenant-Admin-Observability)
