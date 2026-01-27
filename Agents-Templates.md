@@ -10,7 +10,7 @@ Chat with your uploaded documents using RAG (Retrieval-Augmented Generation). Up
 
 **Best for:** Knowledge bases, document Q&A, research assistance
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/document-chat-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/document-chat-agent.csv)**
 
 ---
 
@@ -20,7 +20,7 @@ AI-powered research agent that searches the web and provides well-sourced answer
 
 **Best for:** Current events research, fact-checking, gathering information with citations
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/internet-search-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/internet-search-agent.csv)**
 
 ---
 
@@ -30,7 +30,7 @@ Expert agent that analyzes and improves system prompts for AI agents. Paste your
 
 **Best for:** Prompt engineering, improving agent performance, learning prompt design
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/system-prompt-reviewer.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/system-prompt-reviewer.csv)**
 
 ---
 
@@ -42,7 +42,7 @@ A powerful local AI agent powered by NVIDIA Nemotron running on Ollama. Designed
 
 **Requires:** Ollama with nemotron model installed
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/nemotron-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/nemotron-agent.csv)**
 
 ---
 
@@ -54,7 +54,7 @@ A fast and efficient local AI agent powered by NVIDIA Nemotron Mini running on O
 
 **Requires:** Ollama with nemotron-mini model installed
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/nemotron-mini-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/nemotron-mini-agent.csv)**
 
 ---
 
@@ -64,7 +64,7 @@ A Python and Streamlit coding tutor that helps you build working applications qu
 
 **Best for:** Learning Python, building Streamlit apps, coding tutorials
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/python_coding_microproject.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/python_coding_microproject.csv)**
 
 ---
 
@@ -74,7 +74,7 @@ Simulates a Kali Linux terminal environment with common security and system admi
 
 **Best for:** Learning Linux commands, security training, understanding terminal tools
 
-**[Download Template](https://raw.githubusercontent.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/main/agent-templates/kali_linux_shell_simulator.csv)**
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/kali_linux_shell_simulator.csv)**
 
 ---
 
