@@ -1,4 +1,4 @@
-# Getting Started with GT AI OS
+# Getting Started with GT AI OS tesT
 
 Welcome to GT AI OS, your enterprise AI platform. This guide will help you get oriented and start using the platform effectively.
 
