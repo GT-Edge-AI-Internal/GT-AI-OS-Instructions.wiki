@@ -48,7 +48,7 @@ You can:
 
 ### Dataset Permissions
 
-Your access depends on the resource permission level assigned when shared (see [Resource Permissions](#resource-permissions) below).
+Your access depends on the resource permission level assigned when shared (see **Resource Permissions** in the Resource Governance section below).
 
 ## Sharing Your Resources with the Team
 
