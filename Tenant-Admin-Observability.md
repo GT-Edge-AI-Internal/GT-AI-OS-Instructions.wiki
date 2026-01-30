@@ -1,6 +1,6 @@
 # Observability (Tenant Admin)
 
-This section covers Tenant Admin-specific Observability features. For general usage (viewing your own activity, conversations, and storage), see [Observability](Observability).
+This section covers Tenant Admin-specific Observability features. For general usage (viewing your own activity, conversations, and storage), see [Observability](observability).
 
 ## Admin-Only Features
 
