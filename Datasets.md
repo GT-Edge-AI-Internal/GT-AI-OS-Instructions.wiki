@@ -4,9 +4,9 @@ Datasets are collections of documents that provide knowledge to AI agents. This 
 
 ## Quick Links
 
-- [Creating Datasets](Datasets-Creating) - Upload documents and configure your dataset
-- [Managing Documents](Datasets-Managing-Documents) - Add, remove, and organize documents
-- [Sharing Datasets](Datasets-Sharing) - Share with teams and export/import
+- [Creating Datasets](datasets/creating) - Upload documents and configure your dataset
+- [Managing Documents](datasets/managing-documents) - Add, remove, and organize documents
+- [Sharing Datasets](datasets/sharing) - Share with teams and export/import
 
 ## What is a Dataset?
 
@@ -34,7 +34,7 @@ When you attach a dataset to an agent or conversation, the agent can search your
 4. Upload your documents
 5. Wait for processing to complete
 
-See [Creating Datasets](Datasets-Creating) for a detailed guide.
+See [Creating Datasets](datasets/creating) for a detailed guide.
 
 ### Using Datasets in Chat
 

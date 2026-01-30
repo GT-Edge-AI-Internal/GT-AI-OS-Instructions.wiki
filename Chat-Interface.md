@@ -4,8 +4,8 @@ The chat interface is your primary way of interacting with AI agents in GT AI OS
 
 ## Quick Links
 
-- [Managing Conversations](Chat-Interface-Managing-Conversations) - History, search, and organization
-- [Using Datasets in Chat](Chat-Interface-Using-Datasets) - Add documents to conversations
+- [Managing Conversations](chat-interface/managing-conversations) - History, search, and organization
+- [Using Datasets in Chat](chat-interface/using-datasets) - Add documents to conversations
 
 ## Selecting an Agent
 
@@ -58,7 +58,7 @@ You can also add datasets to a specific conversation:
 2. Either upload new files or select existing datasets
 3. The agent can search selected datasets for relevant information
 
-See [Using Datasets in Chat](Chat-Interface-Using-Datasets) for details.
+See [Using Datasets in Chat](chat-interface/using-datasets) for details.
 
 ## Easy Buttons
 

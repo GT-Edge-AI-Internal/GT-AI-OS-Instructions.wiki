@@ -65,6 +65,6 @@ For other support:
 
 ## Next Steps
 
-- [Learn about the Chat Interface](Chat-Interface) - How to have effective conversations with agents
-- [Agents](Agents) - Discover and create agents
-- [Datasets](Datasets) - Upload and manage your data
+- [Learn about the Chat Interface](chat-interface) - How to have effective conversations with agents
+- [Agents](agents) - Discover and create agents
+- [Datasets](datasets) - Upload and manage your data

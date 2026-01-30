@@ -4,10 +4,10 @@ Agents are customized AIs configured for specific tasks. This guide helps you fi
 
 ## Quick Links
 
-- [Finding Agents](Agents-Finding) - Browse and search the agent gallery
-- [Creating Agents](Agents-Creating) - Build custom agents for your needs
-- [Configuring Agents](Agents-Configuring) - Edit and fine-tune agents
-- [Sharing Agents](Agents-Sharing) - Share with teams and export/import
+- [Finding Agents](agents/finding) - Browse and search the agent gallery
+- [Creating Agents](agents/creating) - Build custom agents for your needs
+- [Configuring Agents](agents/configuring) - Edit and fine-tune agents
+- [Sharing Agents](agents/sharing) - Share with teams and export/import
 
 ## What is an Agent?
 
@@ -42,7 +42,7 @@ The Agents page has two views, toggled by the button in the top right corner:
 3. Fill in the name, description, and system prompt
 4. Save and start testing
 
-See [Creating Agents](Agents-Creating) for a detailed guide.
+See [Creating Agents](agents/creating) for a detailed guide.
 
 ## Organizing Agents
 

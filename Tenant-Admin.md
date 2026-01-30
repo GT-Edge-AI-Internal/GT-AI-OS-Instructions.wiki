@@ -8,8 +8,8 @@ As a Tenant Admin, you have access to:
 
 | Feature | Description |
 |---------|-------------|
-| [User Management](Tenant-Admin-Users) | Add, edit, and manage users |
-| [Observability](Tenant-Admin-Observability) | Monitor usage and conversations |
+| [User Management](tenant-admin/users) | Add, edit, and manage users |
+| [Observability](tenant-admin/observability) | Monitor usage and conversations |
 
 ## Getting Started
 
