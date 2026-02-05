@@ -7,6 +7,12 @@
       "icon": "rocket"
     },
     {
+      "slug": "getting-support",
+      "title": "Getting Support",
+      "role": "all",
+      "icon": "headphones"
+    },
+    {
       "slug": "chat-interface",
       "title": "Chat Interface",
       "role": "all",
