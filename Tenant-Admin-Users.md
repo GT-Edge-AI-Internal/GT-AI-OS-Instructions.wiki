@@ -19,7 +19,9 @@ The Users page displays:
 Three cards at the top show key metrics:
 - **Enabled Users (License)**: Current active users vs. your license limit
 - **Total Users**: All users (enabled + disabled)
-- **Disabled Users**: Users who have been disabled
+- **Disabled**: Users who have been disabled
+
+**Note**: When the number of enabled users reaches your license limit, a warning message appears: "License limit reached. Disable users or add more licenses."
 
 ### Search and User Table
 
@@ -105,9 +107,15 @@ The table displays all users with their current status. Each row shows:
 4. The edit panel opens from the right side
 5. You can:
    - Update the user's **Full Name**
-   - **Disable** or **Enable** the user
-   - **Require 2FA** or remove the requirement
+   - **Disable User** or **Enable User** (in Quick Actions)
+   - **Require 2FA** or **Remove 2FA Requirement** (in Quick Actions)
+   - View the **2FA Status** section showing the current state:
+     - "2FA is enabled and active" — the user has set up 2FA
+     - "2FA is required but not yet set up" — 2FA is required but the user hasn't completed setup
+     - "2FA is not configured" — 2FA is not set up or required
 6. Click **Save Changes**
+
+**Note**: If your organization has a global 2FA policy enabled, the edit panel shows "2FA Required — Enforced by organization policy" and the remove option is hidden.
 
 ### User Role Information
 
