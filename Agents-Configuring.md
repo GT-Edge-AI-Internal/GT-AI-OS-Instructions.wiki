@@ -11,6 +11,40 @@ This guide covers configuration options for agents in GT AI OS.
 3. Make your changes
 4. Click **Save**
 
+## Agent Icon
+
+Customize your agent's visual identity with a custom icon that appears on agent cards and in chat conversations.
+
+### Uploading a Custom Icon
+
+1. In edit mode, find the **Agent Icon** section
+2. Click **Upload Image**
+3. Select a PNG or JPEG image (max 2MB)
+4. The preview updates immediately
+5. Save your changes
+
+### Icon Requirements
+
+| Requirement | Value |
+|-------------|-------|
+| File formats | PNG, JPEG |
+| Maximum size | 2MB |
+| Recommended dimensions | Square (e.g., 256x256, 512x512) |
+
+### Removing an Icon
+
+1. In edit mode, find the **Agent Icon** section
+2. Click **Remove** next to the current icon
+3. The agent reverts to the default shape
+4. Save your changes
+
+### Tips for Good Icons
+
+- Use a square image for best results
+- Keep the design simple and recognizable at small sizes
+- Ensure good contrast for visibility
+- Consider using your organization's branding
+
 ## System Prompt Configuration
 
 ### Writing Effective Prompts
