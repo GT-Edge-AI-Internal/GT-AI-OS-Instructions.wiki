@@ -5,10 +5,11 @@ As a Tenant Admin, you can manage users within your organization. This guide cov
 ## Overview
 
 User management allows you to:
-- Add new users to your organization
+- Add new users individually or in bulk via CSV upload
 - Control user access (enable/disable accounts)
 - Manage two-factor authentication settings
 - View user activity and status
+- Monitor license usage and expiration
 
 ## Page Layout
 
@@ -16,12 +17,11 @@ The Users page displays:
 
 ### Stats Dashboard
 
-Three cards at the top show key metrics:
-- **Enabled Users (License)**: Current active users vs. your license limit
+Four cards at the top show key metrics:
+- **Enabled Users (License)**: Current active users vs. your license limit. A warning appears when the limit is reached.
 - **Total Users**: All users (enabled + disabled)
 - **Disabled**: Users who have been disabled
-
-**Note**: When the number of enabled users reaches your license limit, a warning message appears: "License limit reached. Disable users or add more licenses."
+- **License Expires**: Your license expiration date. The card turns amber when expiring within 30 days, or red if expired.
 
 ### Search and User Table
 
@@ -58,19 +58,21 @@ Below the dashboard:
 **Tenant Admins can additionally:**
 - Access the Users management page
 - Add and disable users
+- Bulk upload users via CSV
 - Access organization-wide **Observability**
 - See all resources regardless of visibility
 - Set resource visibility to **Organization** (making resources available to all users)
 
 ## Adding Users
 
-### Step-by-Step Process
+### Adding a Single User
 
 1. Go to **Users** in the sidebar
 2. Click **Add User**
 3. Enter the user's information:
+   - **First Name**: The user's first name (required)
+   - **Last Name**: The user's last name (required)
    - **Email Address**: The user's email (required)
-   - **Full Name**: The user's display name (required)
    - **Welcome Email Template**: Select a template for the welcome email (optional)
    - **Email Modules**: Select header/footer modules to include (optional)
    - **Require 2FA**: Toggle to require two-factor authentication
@@ -78,9 +80,33 @@ Below the dashboard:
 
 **Note**: Tenant Admins can only create Tenant Users. Tenant Admin roles can only be provisioned by a Super Admin through the Control Panel.
 
+### Bulk Upload via CSV
+
+To add multiple users at once:
+
+1. Go to **Users** in the sidebar
+2. Click **Bulk Upload**
+3. Optionally click **Download CSV Template** to get a pre-formatted file
+4. Prepare your CSV file with the following columns:
+
+```
+email,first_name,last_name,tfa_required
+jane.doe@example.com,Jane,Doe,false
+john.smith@example.com,John,Smith,true
+```
+
+5. Click the upload area to select your CSV file
+6. Click **Upload**
+
+After the upload completes, a summary shows:
+- Number of users successfully created
+- Number of rows that failed (with specific error details per row)
+
+Passwords are auto-generated for all uploaded users. Each user receives a welcome email with instructions to set up their password.
+
 ### What Happens Next
 
-After creating a user:
+After creating a user (individually or via bulk upload):
 1. The user receives a welcome email with instructions to set up their password
 2. They click the link in the email to create their password
 3. If 2FA is required, they set it up on first login
@@ -106,7 +132,7 @@ The table displays all users with their current status. Each row shows:
 3. Select **Edit**
 4. The edit panel opens from the right side
 5. You can:
-   - Update the user's **Full Name**
+   - Update the user's **First Name** and **Last Name**
    - **Disable User** or **Enable User** (in Quick Actions)
    - **Require 2FA** or **Remove 2FA Requirement** (in Quick Actions)
    - View the **2FA Status** section showing the current state:
@@ -177,16 +203,24 @@ Monitor user account status:
 
 ### Onboarding New Users
 
-1. Create their account
+For a single user:
+1. Create their account via **Add User**
 2. Verify they received the welcome email
 3. Point them to help documentation
 4. Assign them to relevant teams
 5. Follow up to ensure successful setup
 
+For multiple users:
+1. Prepare a CSV file with all user details
+2. Use **Bulk Upload** to create all accounts at once
+3. Review the upload results for any errors
+4. Verify users received their welcome emails
+
 ### Regular Maintenance
 
 - Review user list quarterly
 - Disable inactive users
+- Monitor the **License Expires** card for upcoming renewals
 - Update contact information as needed
 
 ### Security Considerations
@@ -211,6 +245,13 @@ If the user isn't receiving password reset emails:
 2. Check spam/junk folders
 3. Verify the email address is correct
 4. Contact your Super Admin if SMTP issues persist
+
+### Bulk Upload Errors
+
+If rows fail during bulk upload:
+- Check the error details shown for each failed row
+- Common issues: duplicate email addresses, invalid email format, missing required fields
+- Fix the errors in your CSV and re-upload only the failed rows
 
 ### Missing User
 
