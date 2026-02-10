@@ -19,10 +19,11 @@ When you attach a dataset to an agent or conversation, the agent can search your
 
 ## How Datasets Work
 
-1. **Upload documents** (PDF, Word, text files, etc.)
+1. **Upload documents** (PDF, Word, text files, images, etc.)
 2. **Processing happens automatically** - text is extracted, split into chunks, and indexed
-3. **Attach to agents or conversations** - the agent can now search your content
-4. **Ask questions** - relevant information is retrieved and used in responses
+3. **Images are analyzed** (optional) - if a vision model is configured, images are described by AI and made searchable
+4. **Attach to agents or conversations** - the agent can now search your content
+5. **Ask questions** - relevant information is retrieved and used in responses
 
 ## Getting Started
 

@@ -11,7 +11,7 @@ This guide covers configuration options for agents in GT AI OS.
 3. Make your changes
 4. Click **Save**
 
-## Agent Icon
+## Agent Icon *(Added in 2.0.36)*
 
 Customize your agent's visual identity with a custom icon that appears on agent cards and in chat conversations.
 

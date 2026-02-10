@@ -67,7 +67,24 @@ When selecting **Team** visibility:
 1. Select which teams should have access
 2. Team members will see the dataset in their list
 
-### Step 4: Create the Dataset
+### Step 4: Vision Model (Optional) *(Added in 2.0.36)*
+
+Configure a vision model to enable AI-powered image analysis for documents in this dataset.
+
+1. Find the **Vision Model** dropdown (marked with a purple eye icon)
+2. A default vision model is pre-selected automatically
+3. To disable image analysis, select **None - Images will not be analyzed**
+
+| Option | Behavior |
+|--------|----------|
+| **Vision model selected** | Images in uploaded documents (PDFs, standalone images) are analyzed by AI. Descriptions are generated and made searchable via RAG. |
+| **None** | Images are not analyzed. Standard text extraction only. |
+
+**How it works:** When a vision model is configured, the system extracts images from your documents (including embedded images in PDFs), sends them to the vision model for analysis, and stores the generated descriptions as searchable chunks — making your visual content discoverable through natural language queries.
+
+**Tip:** Leave the default vision model selected unless you have a specific reason to disable image analysis.
+
+### Step 5: Create the Dataset
 
 1. Review your settings
 2. Click **Create Dataset**
@@ -76,7 +93,7 @@ When selecting **Team** visibility:
 
 ## Adding Documents
 
-### Step 5: Upload Your Documents
+### Step 6: Upload Your Documents
 
 After creating the dataset:
 
@@ -93,24 +110,26 @@ After creating the dataset:
 | Markdown | .md | Markdown files |
 | CSV | .csv | Tabular data |
 | JSON | .json | Structured data |
+| Image | .png, .jpg, .jpeg | Requires vision model for analysis |
 
 **Limits:**
 - Maximum 50MB per file
 
 **Tip**: For Excel files (.xlsx), convert to CSV for best results.
 
-### Step 6: Wait for Processing
+### Step 7: Wait for Processing
 
 When you upload documents:
 1. **Uploading**: Files are transferred to the server
 2. **Processing**: Text is extracted from files
 3. **Chunking**: Text is split into searchable segments
 4. **Embedding**: Each chunk is converted to a vector
-5. **Complete**: Documents are ready for use
+5. **Image Analysis** (if vision model configured): Images are described by AI
+6. **Complete**: Documents are ready for use
 
 Processing time depends on document size and complexity. You can continue working while documents process.
 
-### Step 7: Verify Upload
+### Step 8: Verify Upload
 
 After processing completes:
 1. Check that all documents appear in the list
