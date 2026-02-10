@@ -1,5 +1,7 @@
 # Getting Started
 
+> **Note:** These instructions are placeholders and have not been QA'd. Full and correct Super Admin instructions will be provided in v2.0.37.
+
 Welcome to the GT AI OS Control Panel. This guide will help you get oriented and understand the key areas of the Super Admin interface.
 
 ## Overview
