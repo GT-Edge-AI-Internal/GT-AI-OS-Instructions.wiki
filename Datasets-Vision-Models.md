@@ -119,19 +119,22 @@ Get started quickly with a pre-configured agent optimized for chatting with data
 
 This agent is designed to help you analyze, discuss, and ask questions about images in your datasets.
 
+*Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
+
 **[Download Vision Chat Agent Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/vision-chat-agent.csv)**
 
 ### How to Use
 
-1. Click the download link above to save the Agent Template CSV file
+1. Download the Agent Template CSV file using the link above
 2. Go to **Agents** in the sidebar
 3. Click **Import** in the top right
-4. Select the downloaded Agent Template CSV file
-5. Click **Import** to create the agent
-6. The agent will appear on the Agent Configuration list and can be added to your Favorites list by clicking on the **Add Favorites** button
-7. Start a new conversation with the Vision Chat Agent
-8. Click the **paperclip icon** and select a dataset that contains images
-9. Ask questions about your images per the examples listed below
+4. Select the downloaded CSV file
+5. Review the agent configuration
+6. Click **Import** to create the agent
+7. The agent will appear on the Agent Configuration list and can be added to your Favorites list by clicking on the **Add Favorites** button
+8. Start a new conversation with the Vision Chat Agent
+9. Click the **paperclip icon** and select a dataset that contains images
+10. Ask questions about your images per the examples listed below
 
 ### Example Questions
 
