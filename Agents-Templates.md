@@ -80,6 +80,18 @@ A Python and Streamlit coding tutor that helps you build working applications qu
 
 ---
 
+### Vision Chat Agent
+
+Chat with image-containing datasets using vision-enabled RAG. Upload images to a dataset with a Vision Model selected, then attach it to conversations using the paperclip icon.
+
+**Best for:** Image analysis, visual Q&A, diagram description, image comparison
+
+*Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
+
+**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/vision-chat-agent.csv)**
+
+---
+
 ### Kali Linux Simulation Agent
 
 Simulates a Kali Linux terminal environment with common security and system administration tools. Provides realistic command outputs for learning.

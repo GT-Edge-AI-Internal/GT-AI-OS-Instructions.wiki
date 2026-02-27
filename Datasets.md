@@ -7,6 +7,7 @@ Datasets are collections of documents that provide knowledge to AI agents. This 
 - [Creating Datasets](datasets/creating) - Upload documents and configure your dataset
 - [Managing Documents](datasets/managing-documents) - Add, remove, and organize documents
 - [Sharing Datasets](datasets/sharing) - Share with teams and export/import
+- [Vision Models](datasets/vision-models) - Use AI vision to analyze and search images
 
 ## What is a Dataset?
 

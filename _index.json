@@ -43,7 +43,8 @@
       "children": [
         { "slug": "datasets/creating", "title": "Creating Datasets", "role": "all" },
         { "slug": "datasets/managing-documents", "title": "Managing Documents", "role": "all" },
-        { "slug": "datasets/sharing", "title": "Sharing Datasets", "role": "all" }
+        { "slug": "datasets/sharing", "title": "Sharing Datasets", "role": "all" },
+        { "slug": "datasets/vision-models", "title": "Vision Models", "role": "all" }
       ]
     },
     {
