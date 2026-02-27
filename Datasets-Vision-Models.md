@@ -139,8 +139,11 @@ This agent is designed to help you analyze, discuss, and ask questions about ima
 ### Example Questions
 
 a. "What do the images in this dataset show?"
+
 b. "Is there any text visible in these images?"
+
 c. "Describe the diagram in the uploaded screenshot"
+
 d. "Compare the images and summarize key differences"
 
 See [Agent Templates](agents/templates) for more details on importing and customizing templates.
