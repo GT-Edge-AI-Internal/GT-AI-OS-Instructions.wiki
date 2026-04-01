@@ -1,19 +1,67 @@
 # Using Datasets in Chat
 
-Datasets provide retrieval context to agents in Gen 3.
+Datasets are the active Gen 3 retrieval context for chat. A conversation can use datasets in two ways: through the selected agent's default dataset configuration, or through datasets you attach directly to the conversation.
 
-## Dataset-backed conversations
+## The two dataset paths
 
-When you attach datasets to a conversation or select an agent that already references datasets, GT Chat can search those documents and include relevant context in the reply.
+### Agent-attached datasets
+
+Some agents bring default datasets with them. Use this when the same knowledge sources should always travel with the agent.
+
+### Conversation-attached datasets
+
+Use the **Add Datasets to Conversation** panel when the retrieval context is specific to the current thread and should not change the agent for every future user.
+
+## Uploading files from chat
+
+Gen 3 also lets you upload files from the chat dataset panel. Those files are ingested into:
+
+- a chat-created upload dataset when you keep the automatic upload target
+- or a dataset you choose explicitly
+
+This is useful when you need one-off working material without leaving the chat workflow.
+
+## Recommended chat dataset workflow
+
+1. Choose the agent.
+2. Open the dataset panel.
+3. Attach the datasets already needed for the task.
+4. Upload additional files only if the existing datasets are incomplete.
+5. Wait for processing to finish before sending the next message.
+
+## When to use chat uploads vs the Datasets page
+
+| Situation | Best path |
+| --- | --- |
+| You need quick one-off files for the current conversation | Upload from chat |
+| You are building or cleaning a reusable knowledge source | Use [Datasets](gen3/datasets) |
+| You need to control sharing, metadata, or retrieval defaults carefully | Use [Datasets](gen3/datasets) |
 
 ## Best practices
 
-- Attach only the datasets relevant to the task.
-- Use [Documents](gen3/documents) or [Datasets](gen3/datasets) if you need to clean up source material first.
-- Revisit the conversation after changing attached datasets so you know which context was available for a given answer.
+- Attach only the datasets needed for the question.
+- Keep reusable source material in named datasets instead of leaving everything in chat-created upload datasets.
+- Re-check attached datasets after switching agents, because the active retrieval set may have changed.
+- If a result seems ungrounded, verify the attached datasets before editing the prompt.
 
-## Related routes
+## Troubleshooting
+
+### The send button is disabled after upload
+
+The files are still processing. Wait until chat no longer reports pending attachment ingestion.
+
+### The assistant is not using the expected documents
+
+- confirm the target dataset is attached
+- confirm the files finished processing successfully
+- confirm the needed files are actually in the dataset by reviewing [Datasets](gen3/datasets)
+
+### A dataset should be reusable by others
+
+Move the work into a managed dataset on [Datasets](gen3/datasets) and apply the correct sharing posture instead of relying on a temporary chat upload path.
+
+## Related pages
 
 - [Datasets](gen3/datasets)
-- [Documents](gen3/documents)
+- [Managing Dataset Content](gen3/datasets/managing)
 - [Agents](gen3/agents)

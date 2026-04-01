@@ -1,0 +1,76 @@
+# Users
+
+`Users` is the active Gen 3 tenant-account administration page. It is visible to tenant owners and tenant managers, and it manages tenant-app users rather than deployment-wide operator settings.
+
+## What the page supports
+
+The current tenant `Users` page supports:
+
+- browsing tenant accounts
+- filtering by role and status
+- searching by name, email, or tenant
+- creating a new tenant account
+- editing role, status, and onboarding details
+- resetting MFA enrollment
+- sending password-reset links
+- resending welcome email
+- bulk updates for selected users
+
+## Roles you can manage
+
+The tenant app currently recognizes three tenant roles:
+
+- `Tenant Owner`
+- `Tenant Manager`
+- `Tenant User`
+
+Tenant owners can manage the full tenant-role set. Tenant managers are more limited and should expect tighter permissions when editing other accounts.
+
+## Main page workflow
+
+1. Open `Users`.
+2. Choose the account domain and role filters that match the user you need.
+3. Use search when you know the user name or email.
+4. Open the row actions or the add/edit shelf.
+5. Apply the required role, status, MFA, or onboarding change.
+
+## Common tasks
+
+### Add a user
+
+1. Select **Add User**.
+2. Enter the email and optional name fields.
+3. Choose the correct tenant role.
+4. Confirm status and onboarding settings.
+5. Save the new user.
+
+### Reset MFA enrollment
+
+Use the user row action or a bulk action to reset MFA when a user has lost access to their authenticator and needs to enroll again at the next sign-in.
+
+### Send a password reset
+
+Use the row action when a user needs a fresh reset email. If reset email delivery fails, ask a Control Panel operator to review the deployment SMTP posture in `Email Settings`.
+
+### Resend a welcome email
+
+Use the row action when a new user did not receive onboarding email or when you intentionally want to restart that onboarding communication.
+
+## Relationship to other admin pages
+
+- [Account Settings](gen3/settings) controls tenant policy, not user roster management
+- [Groups](gen3/groups) controls collaboration membership and shared resources, not tenant account lifecycle
+- [Observability](gen3/observability) uses these user identities for role-aware scope and analytics filters
+
+## Best practices
+
+- Assign the least-privileged role that still allows the user to do their job.
+- Reset MFA only when a user truly needs re-enrollment.
+- Use bulk actions carefully so you do not unintentionally affect the wrong account set after filtering.
+- Confirm welcome email and password-reset delivery paths before assuming the user-management action failed.
+
+## Related pages
+
+- [Groups](gen3/groups)
+- [Observability](gen3/observability)
+- [Account Settings](gen3/settings)

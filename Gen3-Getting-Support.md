@@ -1,36 +1,73 @@
-# Gen 3 Support
+# Support
 
-Gen 3 exposes support in two places:
-
-- The tenant sidebar **Instructions** menu
-- The tenant sidebar **Contact support** menu
+Gen 3 exposes support through the tenant shell instead of a separate administrative page. In the active tenant product there are two support entry points: the **Instructions** menu and the **Contact support** menu.
 
 ## Instructions menu
 
-The Instructions menu can expose up to three actions:
+The instructions menu is the in-product help entry point. Depending on deployment settings, it can expose:
 
-1. **GT AI OS Instructions** opens the in-app documentation shelf.
-2. **Operator documentation** links to the deployment-managed docs URL.
-3. **External instructions** appears when the Control Panel operator enables an external link for the tenant runtime.
+1. **GT AI OS Instructions** to open the built-in wiki drawer
+2. **Operator documentation** when the deployment publishes an operator-managed docs URL
+3. **External instructions** when Control Panel operators enable an additional external link
+
+Use the instructions drawer for workflow guidance, page explanations, and step-by-step product help.
 
 ## Contact support menu
 
-The Contact support menu can show:
+The Contact support menu is published from the Control Panel email/support policy. It can expose:
 
-- an email link
+- an email-only contact path
 - a support portal URL
-- or both
+- both options together
 
-Those values are published from the Control Panel support configuration and shown at runtime to the tenant app.
+If you do not see Contact support, the deployment has not published a support policy for tenant users.
 
-## When to use each path
+## When to use each support path
 
-- Use **Instructions** for route guidance and product workflow help.
-- Use **Contact support** when you need operator assistance, tenant-specific help, or an issue escalated outside the product.
-- Use [Account Settings](gen3/settings) to review support guidance and access posture in one place.
+| Need | Best path |
+| --- | --- |
+| Learn how a page or workflow works | Open **Instructions** |
+| Reach an operator or help desk | Open **Contact support** |
+| Report a bad chat response or runtime issue | Use the in-chat **Report** action, then send the report through your support path |
+| Confirm tenant policy or recovery posture | Review [Account Settings](gen3/settings) |
+
+## Reporting a chat issue
+
+Assistant-message actions in GT Chat include **Report** when a completed assistant response is available. Use it when you need to capture the current message plus the prompt that led to it.
+
+Recommended flow:
+
+1. Open the affected conversation in [GT Chat](gen3/chat).
+2. Locate the assistant response that demonstrates the problem.
+3. Select **Report** from the message actions.
+4. Review the generated report details.
+5. Share the resulting material through the deployment's support email or portal.
+
+## Common support scenarios
+
+### I cannot sign in
+
+- Confirm that you are using the correct tenant login page and email address.
+- Use the password reset path if your deployment allows password-reset email.
+- If access is still blocked, contact a tenant owner or tenant manager through the published support path.
+
+### I cannot find an agent or dataset
+
+- Check [Agents](gen3/agents) and [Datasets](gen3/datasets) directly.
+- Confirm whether the resource is private, group-shared, or organization-visible.
+- If the resource should have been shared to you, ask the owner or the relevant group manager to confirm visibility.
+
+### I cannot see a page another user sees
+
+Page visibility in Gen 3 depends on your role. Tenant user administration is limited to [Users](gen3/users) for tenant owners and tenant managers, and observability scope also changes by role.
+
+### Contact support is missing
+
+The support menu is driven by Control Panel email settings. If it is absent, your deployment has not published a valid support email, a support portal URL, or both.
 
 ## Related pages
 
 - [GT Chat](gen3/chat)
+- [Conversations](gen3/conversations)
 - [Account Settings](gen3/settings)
-- [Tenant Admin](gen3/tenant-admin)
+- [Users](gen3/users)

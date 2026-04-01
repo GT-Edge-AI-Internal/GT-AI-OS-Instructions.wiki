@@ -19,6 +19,12 @@
       "icon": "users"
     },
     {
+      "slug": "gen3-admin/sso",
+      "title": "SSO Providers",
+      "role": "all",
+      "icon": "key-round"
+    },
+    {
       "slug": "gen3-admin/models",
       "title": "Models",
       "role": "all",
@@ -31,12 +37,6 @@
       "icon": "receipt"
     },
     {
-      "slug": "gen3-admin/compliance-mode",
-      "title": "Compliance Mode",
-      "role": "all",
-      "icon": "shield-check"
-    },
-    {
       "slug": "gen3-admin/email-settings",
       "title": "Email Settings",
       "role": "all",
@@ -44,7 +44,7 @@
     },
     {
       "slug": "gen3-admin/licenses",
-      "title": "Licenses",
+      "title": "License",
       "role": "all",
       "icon": "badge-check"
     },
@@ -55,10 +55,10 @@
       "icon": "clipboard-list"
     },
     {
-      "slug": "gen3-admin/sso",
-      "title": "Single Sign-On",
+      "slug": "gen3-admin/compliance-mode",
+      "title": "Compliance Mode",
       "role": "all",
-      "icon": "key-round"
+      "icon": "shield-check"
     },
     {
       "slug": "gen3-admin/instructions-settings",

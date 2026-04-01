@@ -20,7 +20,7 @@
       "children": [
         { "slug": "gen3/chat/starting-conversations", "title": "Starting Conversations", "role": "all" },
         { "slug": "gen3/chat/using-datasets", "title": "Using Datasets in Chat", "role": "all" },
-        { "slug": "gen3/chat/reviewing-conversations", "title": "Reviewing Conversations", "role": "all" }
+        { "slug": "gen3/chat/reviewing-conversations", "title": "Reviewing and Exporting Conversations", "role": "all" }
       ]
     },
     {
@@ -39,7 +39,7 @@
       "role": "all",
       "icon": "database",
       "children": [
-        { "slug": "gen3/datasets/uploading", "title": "Uploading Documents", "role": "all" },
+        { "slug": "gen3/datasets/uploading", "title": "Uploading and Importing Documents", "role": "all" },
         { "slug": "gen3/datasets/managing", "title": "Managing Dataset Content", "role": "all" }
       ]
     },
@@ -49,14 +49,8 @@
       "role": "all",
       "icon": "users",
       "children": [
-        { "slug": "gen3/groups/managing-membership", "title": "Managing Membership", "role": "all" }
+        { "slug": "gen3/groups/managing-membership", "title": "Managing Membership and Sharing", "role": "all" }
       ]
-    },
-    {
-      "slug": "gen3/documents",
-      "title": "Documents",
-      "role": "all",
-      "icon": "file-text"
     },
     {
       "slug": "gen3/conversations",
@@ -65,32 +59,22 @@
       "icon": "history"
     },
     {
-      "slug": "gen3/workflows",
-      "title": "Workflows",
-      "role": "all",
-      "icon": "git-branch"
-    },
-    {
       "slug": "gen3/observability",
       "title": "Observability",
       "role": "all",
       "icon": "bar-chart"
     },
     {
+      "slug": "gen3/users",
+      "title": "Users",
+      "role": "admin",
+      "icon": "users"
+    },
+    {
       "slug": "gen3/settings",
       "title": "Account Settings",
       "role": "all",
       "icon": "settings"
-    },
-    {
-      "slug": "gen3/tenant-admin",
-      "title": "Tenant Admin",
-      "role": "admin",
-      "icon": "shield",
-      "children": [
-        { "slug": "gen3/tenant-admin/users", "title": "Managing Users", "role": "admin" },
-        { "slug": "gen3/tenant-admin/observability", "title": "Admin Observability", "role": "admin" }
-      ]
     }
   ]
 }
