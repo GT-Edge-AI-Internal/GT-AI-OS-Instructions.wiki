@@ -1,11 +1,9 @@
-# Admin Observability
+# Legacy Tenant-Admin Observability
 
-Admin observability focuses on tenant-wide review rather than personal usage.
+This legacy page is no longer part of the indexed Gen 3 tenant corpus.
 
-## Use this view to
+## Use these active pages instead
 
-- review tenant-level activity trends
-- spot operational anomalies
-- confirm usage posture before making tenant governance changes
-
-Pair this view with [Managing Users](gen3/tenant-admin/users) when an observability signal leads to a user-management action.
+- [Observability](gen3/observability) for the live manager-and-owner analytics route
+- [Tenant Manager Guide](gen3/tenant-admin/tenant-managers) for delegated investigation guidance
+- [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) for tenant-wide governance investigations

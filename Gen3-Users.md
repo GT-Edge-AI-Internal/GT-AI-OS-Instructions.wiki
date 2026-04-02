@@ -24,7 +24,13 @@ The tenant app currently recognizes three tenant roles:
 - `Tenant Manager`
 - `Tenant User`
 
-Tenant owners can manage the full tenant-role set. Tenant managers are more limited and should expect tighter permissions when editing other accounts.
+Tenant owners can manage the full tenant-role set. Tenant managers are intentionally limited to delegated user-management work and should expect tighter permissions when editing other accounts.
+
+## Visibility and authority
+
+- `Tenant Users` do not see this route in the current GT3 tenant navigation.
+- `Tenant Managers` can work with standard tenant-user lifecycle tasks, but cannot create or assign elevated tenant roles.
+- `Tenant Owners` can manage the full elevated-role set and can correct owner-level governance posture when needed.
 
 ## Main page workflow
 
@@ -44,6 +50,8 @@ Tenant owners can manage the full tenant-role set. Tenant managers are more limi
 4. Confirm status and onboarding settings.
 5. Save the new user.
 
+Tenant managers should expect the role picker to be restricted to `Tenant User`. Tenant owners can assign the elevated tenant roles as well.
+
 ### Reset MFA enrollment
 
 Use the user row action or a bulk action to reset MFA when a user has lost access to their authenticator and needs to enroll again at the next sign-in.
@@ -56,8 +64,14 @@ Use the row action when a user needs a fresh reset email. If reset email deliver
 
 Use the row action when a new user did not receive onboarding email or when you intentionally want to restart that onboarding communication.
 
+### Promote or demote a role
+
+Use the edit shelf when a user needs a different tenant-account role. Promotions into `Tenant Manager` or `Tenant Owner` are owner-only actions, so escalate those requests when you are operating as a tenant manager.
+
 ## Relationship to other admin pages
 
+- [Tenant Manager Guide](gen3/tenant-admin/tenant-managers) explains the delegated tasks a manager can perform from this page
+- [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) explains the elevated-account and role-assignment tasks that remain owner-only
 - [Account Settings](gen3/settings) controls tenant policy, not user roster management
 - [Groups](gen3/groups) controls collaboration membership and shared resources, not tenant account lifecycle
 - [Observability](gen3/observability) uses these user identities for role-aware scope and analytics filters
@@ -65,6 +79,7 @@ Use the row action when a new user did not receive onboarding email or when you 
 ## Best practices
 
 - Assign the least-privileged role that still allows the user to do their job.
+- Treat elevated-role assignment as a governance decision, not just an onboarding shortcut.
 - Reset MFA only when a user truly needs re-enrollment.
 - Use bulk actions carefully so you do not unintentionally affect the wrong account set after filtering.
 - Confirm welcome email and password-reset delivery paths before assuming the user-management action failed.
@@ -74,3 +89,4 @@ Use the row action when a new user did not receive onboarding email or when you 
 - [Groups](gen3/groups)
 - [Observability](gen3/observability)
 - [Account Settings](gen3/settings)
+- [Tenant Administration](gen3/tenant-admin)

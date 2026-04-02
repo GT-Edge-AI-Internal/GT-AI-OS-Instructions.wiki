@@ -1,14 +1,9 @@
-# Managing Users
+# Legacy Tenant-Admin Users
 
-The Gen 3 tenant admin users workspace covers tenant-app user governance.
+This legacy page is no longer part of the indexed Gen 3 tenant corpus.
 
-## Typical tasks
+## Use these active pages instead
 
-- review role assignments
-- update status and access posture
-- inspect TFA state
-- handle password-reset or sign-in administration flows
-
-## Guardrail
-
-Use admin actions deliberately. Tenant user changes affect access across the tenant application, not just a single shared workspace.
+- [Users](gen3/users) for the live tenant-account administration route
+- [Tenant Manager Guide](gen3/tenant-admin/tenant-managers) for delegated manager workflows
+- [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) for owner-only governance actions

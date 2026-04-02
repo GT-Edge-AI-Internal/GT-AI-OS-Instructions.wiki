@@ -61,14 +61,24 @@
     {
       "slug": "gen3/observability",
       "title": "Observability",
-      "role": "all",
+      "role": "tenant_manager",
       "icon": "bar-chart"
     },
     {
       "slug": "gen3/users",
       "title": "Users",
-      "role": "admin",
+      "role": "tenant_manager",
       "icon": "users"
+    },
+    {
+      "slug": "gen3/tenant-admin",
+      "title": "Tenant Administration",
+      "role": "tenant_manager",
+      "icon": "shield",
+      "children": [
+        { "slug": "gen3/tenant-admin/tenant-managers", "title": "Tenant Manager Guide", "role": "tenant_manager" },
+        { "slug": "gen3/tenant-admin/tenant-owners", "title": "Tenant Owner Guide", "role": "tenant_owner" }
+      ]
     },
     {
       "slug": "gen3/settings",

@@ -1,6 +1,6 @@
 # Observability
 
-The tenant `Observability` route is the active Gen 3 analytics workspace. It combines usage, conversations, storage, access-log review, and billing views in one page, but the exact tabs and scope depend on your tenant role.
+The tenant `Observability` route is the active Gen 3 analytics workspace for tenant managers and tenant owners. It combines usage, conversations, storage, access-log review, and billing views in one page, but the exact tabs and scope depend on your tenant role.
 
 ## Active tabs in Gen 3
 
@@ -18,7 +18,7 @@ Gen 3 computes observability scope from your role and, for some users, managed-g
 
 - `Tenant Owner`: tenant-wide visibility across all users and resources
 - `Tenant Manager`: managed-group scope when applicable, otherwise a narrower view
-- `Tenant User`: personal or limited-scope visibility, plus access-log review where exposed by the current tenant role logic
+- `Tenant User`: does not see the live `Observability` route in the current GT3 tenant navigation
 
 If another user can see a wider scope than you can, that is usually expected behavior rather than missing data.
 
@@ -33,6 +33,11 @@ The page can expose:
 - search within conversation analytics
 
 The available filters change with your effective scope.
+
+## Role-specific use
+
+- Use the [Tenant Manager Guide](gen3/tenant-admin/tenant-managers) when you need help deciding whether an investigation is within manager authority.
+- Use the [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) when the incident requires unrestricted tenant-wide evidence or follow-up governance changes.
 
 ## Common tasks
 
@@ -71,3 +76,4 @@ Conversation analytics exports can be filtered before download. Apply the filter
 
 - [Conversations](gen3/conversations)
 - [Users](gen3/users)
+- [Tenant Administration](gen3/tenant-admin)

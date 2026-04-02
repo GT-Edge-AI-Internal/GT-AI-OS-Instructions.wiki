@@ -2,6 +2,8 @@
 
 `Account Settings` is the active Gen 3 tenant policy page. It is not a duplicate of Control Panel settings. Instead, it holds the tenant-facing settings that belong inside the tenant app, while Control Panel operators still own deployment-wide branding, SMTP, and operator-security settings.
 
+The route can still load for lower tenant roles when they need profile or policy context, but tenant owners hold the save authority for the owner-only tenant policy controls.
+
 ## What the page controls
 
 The current page focuses on:
@@ -27,7 +29,7 @@ Open this page when you need to confirm how the tenant wants password reset and 
 
 ### Update tenant policy
 
-Tenant owners can update the tenant-level policy form and save the changes directly from this page. If the page loads but the form is effectively read-only to you, confirm whether your role is a tenant owner.
+Tenant owners can update the tenant-level policy form and save the changes directly from this page. If the page loads but the form is effectively read-only to you, confirm whether your role is a tenant owner and whether the requested change belongs to the [Tenant Owner Guide](gen3/tenant-admin/tenant-owners) workflow rather than routine user support.
 
 ### Confirm support contact behavior
 
@@ -42,8 +44,10 @@ Password reset and account recovery continue through the tenant sign-in experien
 - Treat this page as tenant policy, not as a general user-profile editor.
 - Use it to confirm what end users should expect from password reset behavior.
 - Coordinate with Control Panel operators when support-contact details need to change.
+- Route authority questions through [Tenant Administration](gen3/tenant-admin) before editing tenant-wide policy.
 
 ## Related pages
 
 - [Support](gen3/getting-support)
 - [Users](gen3/users)
+- [Tenant Administration](gen3/tenant-admin)
