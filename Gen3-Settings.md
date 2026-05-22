@@ -1,5 +1,18 @@
 # Account Settings
 
+## Start Here
+
+1. Open **Account Settings** from the user account menu in the sidebar footer (click your name or profile icon, then **Settings** or **Profile**).
+2. Review password-reset and account-recovery policy text.
+3. If you are a **tenant owner**, update tenant policy and save.
+4. Confirm support contact display; fix publishing in Control Panel **Email Settings** if incorrect.
+
+## Why this matters
+
+Account Settings holds tenant-facing policy that end users experience during recovery—not deployment branding owned by operators.
+
+## Details
+
 `Account Settings` is the active Gen 3 tenant policy page. It is not a duplicate of Control Panel settings. Instead, it holds the tenant-facing settings that belong inside the tenant app, while Control Panel operators still own deployment-wide branding, SMTP, and operator-security settings.
 
 The route can still load for lower tenant roles when they need profile or policy context, but tenant owners hold the save authority for the owner-only tenant policy controls.

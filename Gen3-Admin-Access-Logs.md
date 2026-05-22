@@ -1,5 +1,18 @@
 # Access Logs
 
+## Start Here
+
+1. Open **Access Logs**.
+2. Filter by time range and actor for the incident window.
+3. Correlate with tenant [Observability](gen3/observability) when investigating cross-plane issues.
+4. Export or copy entries per compliance procedure.
+
+## Why this matters
+
+Access logs provide operator-plane audit evidence for security reviews and incident response.
+
+## Details
+
 `Access Logs` is the active Gen 3 Control Panel route for authentication and session-event review.
 
 ## What the page currently supports

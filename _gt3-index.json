@@ -30,7 +30,8 @@
       "icon": "bot",
       "children": [
         { "slug": "gen3/agents/building", "title": "Building Agents", "role": "all" },
-        { "slug": "gen3/agents/sharing", "title": "Sharing Agents", "role": "all" }
+        { "slug": "gen3/agents/sharing", "title": "Sharing Agents", "role": "all" },
+        { "slug": "gen3/agents/helper-agent", "title": "GT Helper", "role": "all" }
       ]
     },
     {
@@ -53,6 +54,12 @@
       ]
     },
     {
+      "slug": "gen3/model-catalog",
+      "title": "Model Catalog",
+      "role": "all",
+      "icon": "cpu"
+    },
+    {
       "slug": "gen3/conversations",
       "title": "Conversations",
       "role": "all",
@@ -61,7 +68,7 @@
     {
       "slug": "gen3/observability",
       "title": "Observability",
-      "role": "tenant_manager",
+      "role": "all",
       "icon": "bar-chart"
     },
     {
@@ -78,6 +85,29 @@
       "children": [
         { "slug": "gen3/tenant-admin/tenant-managers", "title": "Tenant Manager Guide", "role": "tenant_manager" },
         { "slug": "gen3/tenant-admin/tenant-owners", "title": "Tenant Owner Guide", "role": "tenant_owner" }
+      ]
+    },
+    {
+      "slug": "gen3/gt-api",
+      "title": "GT API",
+      "role": "all",
+      "icon": "plug",
+      "children": [
+        { "slug": "gen3/gt-api/overview", "title": "Overview", "role": "all" },
+        { "slug": "gen3/gt-api/keys-and-access", "title": "Keys and Access", "role": "all" },
+        { "slug": "gen3/gt-api/published-endpoints", "title": "Published Endpoints", "role": "all" },
+        { "slug": "gen3/gt-api/openai-compatibility", "title": "OpenAI Compatibility", "role": "all" }
+      ]
+    },
+    {
+      "slug": "gen3/workflows",
+      "title": "How to Build Your AI Workflow",
+      "role": "all",
+      "icon": "workflow",
+      "children": [
+        { "slug": "gen3/workflows/document-review", "title": "Document Review", "role": "all" },
+        { "slug": "gen3/workflows/diagram-review", "title": "Diagram Review", "role": "all" },
+        { "slug": "gen3/workflows/mock-assessments", "title": "Mock Assessments", "role": "all" }
       ]
     },
     {

@@ -1,12 +1,24 @@
 # Tenant Manager Guide
 
-`Tenant Manager` is the delegated tenant-governance role in Gen 3. Managers can operate the live `Users` and `Observability` routes, but they do not have the same authority as a tenant owner.
+## Start Here
+
+1. Review your tenant manager scope on **Management → Users** and **Management → Groups**.
+2. Use **Management → Observability** for managed-group or personal analytics as exposed to your role.
+3. Escalate owner-only policy changes to a tenant owner via **Account Settings** (account menu).
+
+## Why this matters
+
+Managers run day-to-day onboarding and collaboration; this guide keeps their authority distinct from owner-only policy.
+
+## Details
+
+`Tenant Manager` is the delegated tenant-governance role in Gen 3. Managers can open **Management → Users** and **Management → Observability**, but they do not have the same authority as a tenant owner.
 
 ## What a tenant manager can do
 
 In the current Gen 3 tenant app, a tenant manager can:
 
-- open the tenant `Users` page
+- open **Management → Users**
 - create and manage `Tenant User` accounts
 - reset MFA and password-help flows for eligible tenant users
 - review tenant observability and billing analytics within the manager's effective scope
@@ -25,8 +37,8 @@ If a task touches authority boundaries rather than routine operations, escalate 
 
 ## Typical operating workflow
 
-1. Start on [Users](gen3/users) when the issue is account lifecycle, onboarding, MFA, or role review.
-2. Move to [Observability](gen3/observability) when you need evidence about access patterns, usage, conversations, or billing posture.
+1. Start on **Management → Users** when the issue is account lifecycle, onboarding, MFA, or role review.
+2. Move to **Management → Observability** when you need evidence about access patterns, usage, conversations, or billing posture.
 3. Return to the affected account, group, or shared resource only after you know whether the problem is user-specific or tenant-wide.
 
 ## Common tasks

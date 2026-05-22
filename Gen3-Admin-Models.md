@@ -1,5 +1,20 @@
 # Models
 
+## Start Here
+
+1. Open **Models** (canonical provider and registry workspace).
+2. On **Inference Providers**, create or verify provider connectivity.
+3. On **Configured Models**, import or enable models tenants may use.
+4. On **Default Models**, set deployment-wide chat, embedding, vision, and GT Helper defaults.
+
+![Control Panel Models workspace tabs](gen3-admin/images/cp-models.png)
+
+## Why this matters
+
+Models replaces legacy separate provider/API-key pages—tenant agents and GT API publishing depend on correct registry posture here.
+
+## Details
+
 `Models` is the active Gen 3 operator workspace for inference-provider integration, configured model registry management, and deployment default model selection. In the current Control Panel, this page absorbs the old provider and API-key workflows instead of splitting them across separate destinations.
 
 ## The three active tabs
@@ -8,7 +23,7 @@
 | --- | --- |
 | `Inference Providers` | provider catalog, credentials, connectivity tests, discovery, and chat-auth validation |
 | `Configured Models` | model registry entries, imports, manual adds, quick discovery adds, enablement, and deletion |
-| `Default Models` | deployment-wide default chat, embedding, and vision model choices |
+| `Default Models` | deployment-wide default chat, embedding, vision, GT Helper, STT, TTS, and image-generation model choices |
 
 ## Inference Providers
 
@@ -37,6 +52,18 @@ Use the configured models tab to:
 
 Use the defaults tab to choose the deployment-wide default model selections consumed across GT AI OS. These defaults matter whenever a tenant workflow depends on the system's baseline model posture rather than a custom per-agent override.
 
+Super Admins can set:
+
+- **Default embedding model** and **Default vision model** — paired dataset defaults when creating datasets without explicit model choices.
+- **Default LLM** — deployment-wide text model when a flow does not specify one.
+- **Default GT Helper model** (`defaultInstructionsHelperModelId`) — chat-capable model used by the integrated **?** help shelf when users ask [GT Helper](gen3-admin/instructions-helper) in the tenant app or Control Panel. If this field is unset or invalid, **Ask helper** returns `503` with a configuration error until an enabled chat-text model is selected.
+- **Default STT**, **Default TTS**, and **Default image generation model** — speech and image flows that omit explicit model selections.
+- **Default web search** — **off by default**. When enabled, selects a web search model agents may inherit; each agent still requires **Allow this agent to use web search** and an enabled/inherit web search mode before **`web_search`** runs in chat.
+
+![Control Panel Default Models web search defaults section](gen3-admin/images/cp-default-models-web-search.png)
+
+Only Super Admins can change default model selections; other operator roles can review the current posture on this tab.
+
 ## Relationship to legacy routes
 
 The Control Panel still contains redirect shims for `providers` and `api-keys`, but the active operator workflow lives on `Models`. Treat this page as the canonical location for provider, model, and default-model administration.
@@ -59,5 +86,6 @@ The Control Panel still contains redirect shims for `providers` and `api-keys`, 
 
 ## Related pages
 
+- [GT Helper](gen3-admin/instructions-helper)
 - [Financial Controls](gen3-admin/financial-controls)
 - [Settings](gen3-admin/settings)

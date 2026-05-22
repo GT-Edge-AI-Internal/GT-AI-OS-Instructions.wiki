@@ -1,5 +1,18 @@
 # SSO Providers
 
+## Start Here
+
+1. Open **SSO Providers**.
+2. Create or edit the identity provider mapping for this deployment.
+3. Test sign-in with a low-risk operator account.
+4. Document issuer and redirect URLs for your IdP team.
+
+## Why this matters
+
+SSO misconfiguration blocks all operator access; validate before broad rollout.
+
+## Details
+
 `SSO Providers` is the active Gen 3 Control Panel workspace for upstream identity integration. It manages OIDC and SAML provider configuration, claim mapping, validation, and provisioning behavior from one page.
 
 ## What the page currently supports

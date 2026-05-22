@@ -1,6 +1,21 @@
 # Email Settings
 
-`Email Settings` is the active Gen 3 Control Panel route for outbound email and tenant-visible support policy. It combines SMTP transport, support-contact publishing, welcome-email controls, template/module review, and broadcast review.
+## Start Here
+
+1. Open **Email Settings**.
+2. Configure SMTP or provider credentials for transactional email.
+3. Publish tenant support email and portal links tenants see read-only in Account Settings.
+4. Send a test message after credential changes.
+
+## Why this matters
+
+Tenants display support contacts from this policy; wrong values generate support noise in the tenant app.
+
+## Details
+
+`Email Settings` is the active Gen 3 Control Panel route for outbound email and tenant-visible support policy. It combines SMTP transport, support-contact publishing, welcome-email controls, and broadcast compose/send/review.
+
+**Email Templates & Modules** is a separate sidebar route documented at [Email Templates & Modules](gen3-admin/email-templates). Use that page when you need to create, edit, preview, or delete template bodies and shared modules—not when you are only configuring SMTP or sending a broadcast from Email Settings.
 
 ## What the page currently supports
 
@@ -8,8 +23,8 @@
 - publishing tenant-visible support email and support portal values
 - enabling or disabling welcome email behavior
 - editing welcome-email copy fields
-- reviewing reusable email modules and template posture
-- reviewing broadcast records
+- selecting welcome and password-reset templates for live email flows
+- composing, previewing, sending, and reviewing broadcast records
 
 ## Main sections
 
@@ -25,9 +40,11 @@ This section controls what tenant users see under **Contact support**. It can pu
 
 Use this section to control whether onboarding email is sent and what subject/body content should be used.
 
-### Templates and broadcasts
+### Broadcasts
 
-The page also surfaces template/module posture and the configured broadcast records that have been sent or staged.
+Use the broadcast tab to compose audience-targeted messages, attach an existing broadcast template, include optional modules, preview recipients, and send or review broadcast records.
+
+Template and module **authoring** lives on the separate **Email Templates & Modules** sidebar route. Email Settings consumes those artifacts when you pick templates for welcome, password-reset, or broadcast flows.
 
 ## Recommended workflow
 
@@ -53,5 +70,6 @@ If a user reports missing email:
 
 ## Related pages
 
+- [Email Templates & Modules](gen3-admin/email-templates)
 - [Users](gen3-admin/users)
 - [Instructions Settings](gen3-admin/instructions-settings)

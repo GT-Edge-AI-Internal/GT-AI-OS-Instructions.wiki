@@ -1,5 +1,18 @@
 # Financial Controls
 
+## Start Here
+
+1. Open **Financial Controls**.
+2. Review base infrastructure fee fields separately from usage pricing.
+3. Update model pricing tables when [Models](gen3-admin/models) catalog changes.
+4. Lock or document explanatory notes before saving billing changes.
+
+## Why this matters
+
+Financial controls affect chargeback and budgets—separate base fees from variable usage to avoid silent policy drift.
+
+## Details
+
 `Financial Controls` is the active Gen 3 billing-policy workspace. It combines billing enablement, budget posture, model pricing, storage pricing, and allocation management on one Control Panel route.
 
 ## What the current page supports

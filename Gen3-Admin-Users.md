@@ -1,5 +1,18 @@
 # Users
 
+## Start Here
+
+1. Open **Users** in the Control Panel.
+2. Locate operator or service accounts to adjust.
+3. Apply MFA and role policy per deployment standards.
+4. Avoid using tenant-app **Users** for operator identities—they are separate planes.
+
+## Why this matters
+
+Control Panel users are operator accounts with a different trust boundary than tenant end users.
+
+## Details
+
 The Control Panel `Users` page is the deployment-wide identity workspace. It manages both Control Panel operator accounts and tenant-app accounts from one route, with filters that let you move between those two populations without leaving the page.
 
 ## What the page currently supports

@@ -1,6 +1,19 @@
 # Users
 
-`Users` is the active Gen 3 tenant-account administration page. It is visible to tenant owners and tenant managers, and it manages tenant-app users rather than deployment-wide operator settings.
+## Start Here
+
+1. Confirm you are a **tenant owner** or **tenant manager**—both roles see **Users** in the tenant sidebar.
+2. Open **Users** from the tenant sidebar.
+3. Search for the account to create, edit, or disable.
+4. Apply role changes through the edit panel and save.
+
+## Why this matters
+
+Tenant user administration stays in the tenant app so owners/managers can onboard teams without Control Panel credentials.
+
+## Details
+
+`Users` is the active Gen 3 tenant-account administration page. **Tenant owners and tenant managers** both see it in the sidebar and can manage tenant-app users (with different authority limits). It does not appear for tenant users.
 
 ## What the page supports
 

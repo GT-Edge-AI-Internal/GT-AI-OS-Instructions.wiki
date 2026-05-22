@@ -1,5 +1,18 @@
 # Support
 
+## Start Here
+
+1. Open **Contact support** from the tenant sidebar footer user menu (or the support links shown on sign-in when enabled).
+2. Review published support email and portal links (sourced from Control Panel policy).
+3. Use in-app report actions on chat messages when you need prompt/response evidence.
+4. Gather conversation id, agent name, and timestamp before contacting support.
+
+## Why this matters
+
+Support routes connect tenant users to operator-published contacts and structured reporting so incidents are actionable without exposing internal operator tools.
+
+## Details
+
 Gen 3 exposes support through the tenant shell instead of a separate administrative page. In the active tenant product there are two support entry points: the **Instructions** menu and the **Contact support** menu.
 
 ## Instructions menu
@@ -27,6 +40,7 @@ If you do not see Contact support, the deployment has not published a support po
 | Need | Best path |
 | --- | --- |
 | Learn how a page or workflow works | Open **Instructions** |
+| Conversational in-app help on the current screen | [GT Helper](gen3/agents/helper-agent) — **?** help shelf |
 | Reach an operator or help desk | Open **Contact support** |
 | Report a bad chat response or runtime issue | Use the in-chat **Report** action, then send the report through your support path |
 | Confirm tenant policy or recovery posture | Review [Account Settings](gen3/settings) |
@@ -67,6 +81,7 @@ The support menu is driven by Control Panel email settings. If it is absent, you
 
 ## Related pages
 
+- [GT Helper](gen3/agents/helper-agent)
 - [GT Chat](gen3/chat)
 - [Conversations](gen3/conversations)
 - [Account Settings](gen3/settings)

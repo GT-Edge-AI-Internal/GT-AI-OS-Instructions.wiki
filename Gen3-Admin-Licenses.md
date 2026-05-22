@@ -1,5 +1,18 @@
 # License
 
+## Start Here
+
+1. Open **License**.
+2. Review entitlement status and expiration.
+3. Apply updated license material when sales operations provides it.
+4. Validate tenant access after renewal.
+
+## Why this matters
+
+License state gates product availability—operators should verify renewal before users interpret errors as application bugs.
+
+## Details
+
 `License` is the active Gen 3 Control Panel route for enterprise license review and activation.
 
 ## What the page currently shows

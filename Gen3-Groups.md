@@ -1,5 +1,18 @@
 # Groups
 
+## Start Here
+
+1. Open **Groups** from the tenant sidebar.
+2. Create or join a group per collaboration boundary.
+3. Invite members and confirm roles.
+4. Share agents and datasets into the group when resources should move with membership.
+
+## Why this matters
+
+Groups align sharing with real teams so agents and datasets do not leak tenant-wide when only a unit should collaborate.
+
+## Details
+
 Gen 3 uses **Groups** as the active collaboration boundary where GT2 often exposed similar behavior under teams. Groups control who collaborates together and which shared agents or datasets are visible inside that collaboration space.
 
 ## What the current page supports

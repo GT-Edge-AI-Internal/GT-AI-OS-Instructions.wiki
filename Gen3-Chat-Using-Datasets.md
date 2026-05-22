@@ -1,5 +1,21 @@
 # Using Datasets in Chat
 
+## Start Here
+
+1. Open **GT Chat** for the conversation you are extending.
+2. Select the **paperclip** in the message composer.
+3. Choose existing datasets or upload into a dataset from the panel.
+4. Wait for processing to complete if files were uploaded.
+5. Ask questions that reference the attached corpus.
+
+![Paperclip control for dataset attachment](gen3/images/chat-paperclip.png)
+
+## Why this matters
+
+Dataset attachment binds retrieval scope to the conversation so answers cite the material you intended—not the entire tenant library.
+
+## Details
+
 Datasets are the active Gen 3 retrieval context for chat. A conversation can use datasets in two ways: through the selected agent's default dataset configuration, or through datasets you attach directly to the conversation.
 
 ## The two dataset paths
@@ -11,6 +27,13 @@ Some agents bring default datasets with them. Use this when the same knowledge s
 ### Conversation-attached datasets
 
 Use the **Add Datasets to Conversation** panel when the retrieval context is specific to the current thread and should not change the agent for every future user.
+
+### Dataset retrieval vs web search
+
+- **`search_datasets`** — searches attached datasets and staged uploads in the current conversation. Use when answers must come from documents you control.
+- **`web_search`** — searches the public web through the managed web search model. Use when the task needs current or external public facts. Requires agent and deployment web search gates; it does **not** replace dataset attachment for private corpora.
+
+If an agent lacks web search configuration, ask for sources inside attached datasets or enable web search on the agent before expecting live web citations.
 
 ## Uploading files from chat
 

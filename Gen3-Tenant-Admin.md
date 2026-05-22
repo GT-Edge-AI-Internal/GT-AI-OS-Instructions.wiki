@@ -1,6 +1,20 @@
 # Tenant Administration
 
-`Tenant Administration` is the role-specific guidance shelf for the active Gen 3 tenant governance surfaces. It does not introduce a separate hidden application. Instead, it explains how the live `Users`, `Observability`, and `Account Settings` pages behave for the two elevated tenant roles that can reach those workflows today.
+## Start Here
+
+1. Confirm your role is **tenant manager** or **tenant owner**.
+2. Open governance pages from the sidebar: **Management → Users** or **Management → Observability** as your role allows.
+3. Open **Account Settings** or **Profile** from the account menu for tenant policy (owners) or read-only policy context.
+4. Choose the guide that matches your role ([Tenant Manager](gen3/tenant-admin/tenant-managers) vs [Tenant Owner](gen3/tenant-admin/tenant-owners)).
+5. Coordinate with Control Panel operators for deployment-wide policy.
+
+## Why this matters
+
+Tenant administration articles separate manager vs owner duties so policy changes are deliberate and auditable.
+
+## Details
+
+`Tenant Administration` is the role-specific guidance shelf for the active Gen 3 tenant governance surfaces. It does not introduce a separate hidden application. Instead, it explains how the live **Management → Users**, **Management → Observability**, **Management → Model Catalog**, and account-menu **Settings** pages behave for elevated tenant roles.
 
 ## Who should use this section
 
@@ -15,9 +29,11 @@
 
 ## Related live pages
 
-- [Users](gen3/users) is the active tenant-account administration route.
-- [Observability](gen3/observability) is the active analytics and access-review route for managers and owners.
-- [Account Settings](gen3/settings) contains owner-only tenant policy editing, plus read-only policy context for lower roles.
+- [Users](gen3/users) — **Management → Users** (tenant owners and managers).
+- [Observability](gen3/observability) — **Management → Observability** (all signed-in roles; tabs vary).
+- [Model Catalog](gen3/model-catalog) — **Management → Model Catalog** (all signed-in roles).
+- [Account Settings](gen3/settings) — account menu **Settings** / **Profile**; owner-only policy editing.
+- [GT API](gen3/gt-api/overview) — top-level sidebar when `gtApiEnabled` (not under Management).
 
 ## Operating principle
 

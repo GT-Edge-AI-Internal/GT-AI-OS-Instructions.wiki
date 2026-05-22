@@ -1,5 +1,18 @@
 # Managing Membership and Sharing
 
+## Start Here
+
+1. Open **Groups** and select the group to administer.
+2. Review current members and pending invitations.
+3. Add or remove members according to tenant policy.
+4. Audit shared agents and datasets after membership changes.
+
+## Why this matters
+
+Membership changes are a security and data-isolation event—stale members should not retain access to shared resources.
+
+## Details
+
 The detailed group management shelf is where Gen 3 handles membership, invitations, observable requests, and resource sharing for a specific group. Use it after you select a group from the main [Groups](gen3/groups) page.
 
 ## The three active shelf areas

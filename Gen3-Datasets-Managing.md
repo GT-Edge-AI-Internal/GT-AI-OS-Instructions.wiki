@@ -1,5 +1,18 @@
 # Managing Dataset Content
 
+## Start Here
+
+1. Open **Datasets** and select a dataset tile.
+2. Review the documents table for status, errors, and duplicates.
+3. Remove or replace stale files before major reviews.
+4. Re-share or adjust group access when membership changes.
+
+## Why this matters
+
+Managing content keeps retrieval trustworthy—operators trust answers only when the underlying document set is current.
+
+## Details
+
 Dataset management in active Gen 3 stays inside the datasets workspace. Use the dataset documents view and the dataset edit form together to keep the retrieval set accurate, current, and appropriately shared.
 
 ## Typical management tasks

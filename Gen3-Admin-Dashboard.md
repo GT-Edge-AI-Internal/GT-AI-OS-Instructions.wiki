@@ -1,5 +1,17 @@
 # Dashboard
 
+## Start Here
+
+1. Open **Dashboard** after sign-in.
+2. Scan health, version, and alert cards first.
+3. Drill into failing components before changing configuration elsewhere.
+
+## Why this matters
+
+The dashboard is the first stop for whether the deployment is safe to change or needs incident response.
+
+## Details
+
 The Control Panel dashboard is the operator landing page for deployment posture. It is intentionally compact: use it to confirm the current state quickly, then move into the specific admin workspace that needs action.
 
 ## What the current dashboard shows

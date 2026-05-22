@@ -1,5 +1,18 @@
 # Starting Conversations
 
+## Start Here
+
+1. Open **GT Chat** from the sidebar or launch from an agent card.
+2. Choose the agent that matches your workflow.
+3. Optionally attach datasets before the first message.
+4. Send an opening prompt to create the conversation thread.
+
+## Why this matters
+
+Starting conversations correctly sets agent and dataset scope up front, which keeps retrieval and exports predictable later.
+
+## Details
+
 Use this page when you want the most direct path into live work in [GT Chat](gen3/chat).
 
 ## The active Gen 3 ways to start a conversation

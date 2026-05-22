@@ -1,5 +1,18 @@
 # Sharing Agents
 
+## Start Here
+
+1. Open the agent in **Agent Configuration**.
+2. Review visibility: private, group, or tenant-wide as your role allows.
+3. Share into a [Group](gen3/groups) when collaboration should inherit membership boundaries.
+4. Confirm collaborators see the agent in their catalog before announcing availability.
+
+## Why this matters
+
+Sharing controls prevent accidental tenant-wide exposure of experimental agents and align access with group membership policy.
+
+## Details
+
 Agent sharing in Gen 3 only works well when the agent's supporting context is shareable too. Before you share an agent, confirm that its datasets, assumptions, and visibility all match the audience you intend.
 
 ## Sharing decisions to make first

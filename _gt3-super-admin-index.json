@@ -31,6 +31,18 @@
       "icon": "cpu"
     },
     {
+      "slug": "gen3-admin/updates",
+      "title": "Updates",
+      "role": "all",
+      "icon": "refresh-cw"
+    },
+    {
+      "slug": "gen3-admin/backup-restore",
+      "title": "Backup & Restore",
+      "role": "all",
+      "icon": "database"
+    },
+    {
       "slug": "gen3-admin/financial-controls",
       "title": "Financial Controls",
       "role": "all",
@@ -41,6 +53,12 @@
       "title": "Email Settings",
       "role": "all",
       "icon": "mail"
+    },
+    {
+      "slug": "gen3-admin/email-templates",
+      "title": "Email Templates & Modules",
+      "role": "all",
+      "icon": "mail-stack"
     },
     {
       "slug": "gen3-admin/licenses",
@@ -55,6 +73,12 @@
       "icon": "clipboard-list"
     },
     {
+      "slug": "gen3-admin/helper-usage",
+      "title": "CTP Helper Usage",
+      "role": "all",
+      "icon": "eye"
+    },
+    {
       "slug": "gen3-admin/compliance-mode",
       "title": "Compliance Mode",
       "role": "all",
@@ -65,6 +89,12 @@
       "title": "Instructions Settings",
       "role": "all",
       "icon": "book-open"
+    },
+    {
+      "slug": "gen3-admin/instructions-helper",
+      "title": "GT Helper",
+      "role": "all",
+      "icon": "help-circle"
     },
     {
       "slug": "gen3-admin/settings",

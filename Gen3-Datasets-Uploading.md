@@ -1,5 +1,18 @@
 # Uploading and Importing Documents
 
+## Start Here
+
+1. Open **Datasets** and select or create a target dataset.
+2. Use upload, import, or URL ingestion controls supported by your tenant.
+3. Wait until documents show ready/processed status.
+4. Attach the dataset in **GT Chat** or reference it from agent configuration.
+
+## Why this matters
+
+Clean ingestion upfront prevents chat blocking and wrong answers caused by half-processed files.
+
+## Details
+
 Uploading in Gen 3 is dataset-first. Normal document work happens inside [Datasets](gen3/datasets) or, for one-off conversational context, from [GT Chat](gen3/chat/using-datasets). The retired tenant `Documents` page is not part of the active workflow.
 
 ## Upload paths in the current product

@@ -1,5 +1,21 @@
 # Agents
 
+## Start Here
+
+1. Open **Agents** and stay on **Favorite Agents** for daily launches.
+2. Select **Add Favorites**.
+3. Add your desired agents or select all, then click **Save Selection**.
+4. Switch to **Agent Configuration** when you need to edit instructions, models, or datasets.
+5. Launch **GT Chat** from an agent card to validate behavior.
+
+![Agents favorites and Add Favorites flow](gen3/images/agents-favorites.png)
+
+## Why this matters
+
+Agents define how work runs; favorites reduce friction for repeated missions without browsing the full catalog each time.
+
+## Details
+
 Agents are still the main reusable work unit in Gen 3. The active tenant `Agents` page combines two workflows: a quick **Favorite Agents** view for day-to-day use and a full **Agent Configuration** view for creating, editing, importing, exporting, and organizing agents.
 
 ## What the page is for
@@ -35,15 +51,16 @@ This is the deeper workspace. Use it when you need to build an agent, review its
 
 ### Create a new agent
 
-1. Switch to **Agent Configuration** if needed.
+1. Switch to **Agent Configuration** (**Agents** sidebar → **Configuration**).
 2. Select **Create Agent**.
-3. Complete the agent configuration form.
-4. Save the agent.
-5. Launch it in [GT Chat](gen3/chat) to validate the behavior.
+3. Choose **Agent Configs** to start from a blank form, or **Agent Templates** to preload from the live CSV catalog (`agent-templates/*.csv` via tenant API)—see [Building Agents](gen3/agents/building).
+4. Complete the configuration form (review modality and web search tabs after a template apply).
+5. Save the agent.
+6. Launch it in [GT Chat](gen3/chat) to validate the behavior.
 
 ### Import or export an agent
 
-The configuration workspace includes dedicated import/export actions. Use export before making major changes when you want a point-in-time copy, and use import when you are bringing in a prepared agent definition rather than building from scratch.
+**Import** and **Export** in the configuration workspace move **saved agent definitions** (JSON/CSV bundles you already exported or received)—they are **not** the same as the **Agent Templates** catalog tab. Use **Agent Templates** for curated starters from the instructions repo; use **Import** when you have a full agent export file to restore.
 
 ## How agents relate to datasets
 
@@ -61,7 +78,8 @@ If a chat answer is missing the right source material, the fix is often in [Data
 | Start work quickly | Favorite Agents |
 | Edit instructions or model choices | Agent Configuration |
 | Attach or review default datasets | Agent Configuration |
-| Import or export agent definitions | Agent Configuration |
+| Start from instructions-repo CSV starter | Agent Configuration → **Create Agent** → **Agent Templates** |
+| Import or export saved agent definitions | Agent Configuration → Import / Export |
 
 ## Best practices
 
@@ -74,5 +92,6 @@ If a chat answer is missing the right source material, the fix is often in [Data
 
 - [Building Agents](gen3/agents/building)
 - [Sharing Agents](gen3/agents/sharing)
+- [GT Helper](gen3/agents/helper-agent)
 - [GT Chat](gen3/chat)
 - [Datasets](gen3/datasets)

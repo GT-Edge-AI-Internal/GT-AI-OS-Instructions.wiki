@@ -1,5 +1,18 @@
 # Reviewing and Exporting Conversations
 
+## Start Here
+
+1. Use the chat sidebar for recent thread switching during live work.
+2. Open **Conversations** for search, filters, and exports across history.
+3. Select a thread to reopen or export supported formats.
+4. Use message-level copy/download/report while still in chat when appropriate.
+
+## Why this matters
+
+Separating live chat from history search keeps day-to-day work fast while preserving audit and export paths for compliance reviews.
+
+## Details
+
 Gen 3 keeps the difference between live work and history review explicit.
 
 ## Use GT Chat for live review

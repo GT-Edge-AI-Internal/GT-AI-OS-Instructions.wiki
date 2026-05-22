@@ -1,5 +1,18 @@
 # Compliance Mode
 
+## Start Here
+
+1. Open **Compliance Mode**.
+2. Select the compliance palette and structured text blocks for tenant surfaces.
+3. Preview chat, upload, and API reminder surfaces before saving.
+4. Coordinate with tenant owners when messaging changes affect end users.
+
+## Why this matters
+
+Compliance mode centralizes regulatory messaging so tenants see consistent reminders at chat, dataset, and API entry points.
+
+## Details
+
 `Compliance Mode` is the active Gen 3 deployment-wide workspace for compliance-themed copy and notice posture. It controls the framework, color treatment, and editable text sections that appear across the product's operator-facing and sign-in messaging surfaces.
 
 ## What the page currently supports

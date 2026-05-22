@@ -1,5 +1,21 @@
 # GT Chat
 
+## Start Here
+
+1. Open **GT Chat** and select an agent.
+2. Attach datasets or upload files if the task needs source material.
+3. Wait for document processing to finish before the next prompt when uploads are pending.
+4. Send your prompt and review the streamed response.
+5. Use copy, download, or report actions on assistant messages when needed.
+
+![Paperclip and dataset attachment in chat](gen3/images/chat-paperclip.png)
+
+## Why this matters
+
+GT Chat is the live execution surface—agent, conversation, datasets, uploads, and streaming answers in one workspace.
+
+## Details
+
 `GT Chat` is the live execution surface for the current Gen 3 tenant app. It combines the selected agent, the current conversation transcript, any conversation-attached datasets, staged uploads, and the assistant response stream in one workspace.
 
 ## What the active GT3 chat page does
@@ -12,6 +28,10 @@
 - shows response actions such as copy, download, and report
 
 Conversation history still exists outside chat, but the dedicated history route is [Conversations](gen3/conversations), not a separate documents or workflow page.
+
+### Dataset retrieval vs web search in chat
+
+Favorited agents may call **`search_datasets`** when conversation or agent datasets provide scope—that tool retrieves from **your tenant corpora**, not the public internet. **`web_search`** is a separate managed tool for live public-web research and requires deployment defaults plus per-agent web search settings (see [Building Agents](gen3/agents/building)). Do not expect current-events answers from dataset retrieval alone.
 
 ## Standard chat workflow
 

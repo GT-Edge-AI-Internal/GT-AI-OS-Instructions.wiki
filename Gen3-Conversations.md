@@ -1,5 +1,18 @@
 # Conversations
 
+## Start Here
+
+1. Open **Conversations** from the tenant sidebar.
+2. Search or filter for the thread you need.
+3. Reopen a conversation into **GT Chat** or export when supported.
+4. Use exports for records management after significant workflows.
+
+## Why this matters
+
+Conversation history is the system of record for what the agent said, when, and under which agent configuration.
+
+## Details
+
 `Conversations` is the active Gen 3 history workspace. Use it when you need to search across stored threads, filter by agent or dataset, inspect a conversation outside the live chat route, or export history in bulk.
 
 ## What the page supports

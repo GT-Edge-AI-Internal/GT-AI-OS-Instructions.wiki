@@ -1,5 +1,19 @@
 # Tenant Owner Guide
 
+## Start Here
+
+1. Open **Account Settings** from the account menu for tenant policy and recovery posture.
+2. Use **Management → Users** for account lifecycle.
+3. Review **Management → Observability** for tenant-wide analytics.
+4. Browse **Management → Model Catalog** when you need deployment model inventory.
+5. Coordinate support contacts via Control Panel **Email Settings** when published addresses are wrong.
+
+## Why this matters
+
+Owners hold tenant policy authority; misconfiguration here affects every user’s sign-in, recovery, and support experience.
+
+## Details
+
 `Tenant Owner` is the top tenant-app governance role in Gen 3. Owners can perform every tenant-manager workflow, plus the authority-bearing actions that remain intentionally restricted to owners.
 
 ## What a tenant owner adds
@@ -23,7 +37,7 @@ Use tenant-owner authority when the task changes who holds governance power insi
 
 ## Typical owner workflow
 
-1. Confirm the operational issue on [Users](gen3/users) or [Observability](gen3/observability).
+1. Confirm the operational issue on **Management → Users** or **Management → Observability**.
 2. Decide whether the requested change affects authority boundaries, tenant-wide policy, or other elevated accounts.
 3. Apply the role, policy, or remediation change.
 4. Re-check observability or access state if the issue involved authentication, cost, or broad usage anomalies.

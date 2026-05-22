@@ -1,5 +1,18 @@
 # Datasets
 
+## Start Here
+
+1. Open **Datasets** from the tenant sidebar.
+2. Create a dataset for each logical corpus (project, unit, assessment cycle).
+3. Upload or import documents ([Uploading and Importing Documents](gen3/datasets/uploading)).
+4. Attach datasets in chat or agent defaults when you are ready to query them.
+
+## Why this matters
+
+Datasets are the durable knowledge layer for chat retrieval, workflow review, and GT API upload automation.
+
+## Details
+
 Datasets are the active Gen 3 retrieval boundary for tenant documents. The current `Datasets` page owns dataset creation, document upload/import, ZIP import/export, document review, sharing posture, and deletion. Gen 3 no longer relies on a separate tenant `Documents` route for normal document operations.
 
 ## What you do on the Datasets page

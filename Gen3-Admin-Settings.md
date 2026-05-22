@@ -1,6 +1,19 @@
 # Settings
 
-`Settings` is the Control Panel route for deployment-wide configuration that does not belong to a narrower admin page. It combines branding, operator MFA posture, session timeout policy, reusable object storage configuration, and backup automation.
+## Start Here
+
+1. Open **Settings** for deployment-wide operator policy.
+2. Review session, MFA, branding, and object-storage controls; use [Backup & Restore](gen3-admin/backup-restore) for CNPG schedules and restore workflows.
+3. Distinguish these from tenant [Account Settings](gen3/settings)—different plane.
+4. Save changes during a maintenance window when sessions may reset.
+
+## Why this matters
+
+Operator settings affect every tenant’s hosting environment; tenant settings only affect tenant-facing policy inside the tenant app.
+
+## Details
+
+`Settings` is the Control Panel route for deployment-wide configuration that does not belong to a narrower admin page. It combines branding, operator MFA posture, session timeout policy, and reusable object storage configuration. CloudNativePG backup schedules, on-demand runs, and staged restore workflows live on [Backup & Restore](gen3-admin/backup-restore).
 
 ## Main sections
 
@@ -18,11 +31,7 @@ Use this section to adjust the deployment-wide idle timeout applied across GT AI
 
 ### Object storage
 
-This section defines reusable object-storage targets used for backup or related deployment storage workflows.
-
-### Backup automation
-
-Use this section to configure backup scheduling, run-now actions, and preflight checks for the deployment's backup posture.
+This section defines reusable object-storage targets—S3-compatible bucket endpoints, path prefixes, and Kubernetes secret references—that backup and related deployment storage workflows consume. Configure object storage here before enabling CNPG backup automation on [Backup & Restore](gen3-admin/backup-restore).
 
 ## When to use Settings
 
@@ -40,11 +49,12 @@ This keeps it clear which deployment-wide setting caused an observed change.
 
 - Treat branding and security changes as separate decisions.
 - Review session timeout changes against evidence from [Access Logs](gen3-admin/access-logs).
-- Confirm object-storage settings before enabling or changing backup automation.
+- Confirm object-storage settings on this page before enabling or changing CNPG backup automation on [Backup & Restore](gen3-admin/backup-restore).
 - Use the deployment display name deliberately because it appears across shared product surfaces.
 
 ## Related pages
 
+- [Backup & Restore](gen3-admin/backup-restore)
 - [Users](gen3-admin/users)
 - [Access Logs](gen3-admin/access-logs)
 - [Email Settings](gen3-admin/email-settings)
