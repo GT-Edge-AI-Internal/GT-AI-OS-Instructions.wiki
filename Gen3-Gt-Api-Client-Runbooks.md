@@ -43,3 +43,4 @@ Child runbook pages:
 - [Aider](gen3/gt-api/runbooks/aider) — Guided OpenAI-compatible setup · preset **Agentic IDE or editor client**
 - [Manus](gen3/gt-api/runbooks/manus) — Guided OpenAI-compatible setup · preset **Agentic IDE or editor client**
 - [OpenClaw](gen3/gt-api/runbooks/openclaw) — Guided OpenAI-compatible setup · preset **Agentic IDE or editor client**
+- [Hermes Agent](gen3/gt-api/runbooks/hermes) — Native OpenAI-compatible · preset **Agentic IDE or editor client**
