@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/agents/building](gen3/agents/building).
+
 # Agent Templates
 
 Agent templates are pre-configured agents that you can import and customize for common use cases. Download a template CSV file and import it to quickly create a ready-to-use agent.
@@ -12,7 +14,7 @@ Chat with your uploaded documents using RAG (Retrieval-Augmented Generation). Up
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/document-chat-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/document-chat-agent.csv)**
 
 ---
 
@@ -24,7 +26,7 @@ AI-powered research agent that searches the web and provides well-sourced answer
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/internet-search-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/internet-search-agent.csv)**
 
 ---
 
@@ -36,7 +38,7 @@ Expert agent that analyzes and improves system prompts for AI agents. Paste your
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/system-prompt-reviewer.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/system-prompt-reviewer.csv)**
 
 ---
 
@@ -50,7 +52,7 @@ A powerful local AI agent powered by NVIDIA Nemotron running on Ollama. Designed
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/nemotron-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/nemotron-agent.csv)**
 
 ---
 
@@ -64,7 +66,7 @@ A fast and efficient local AI agent powered by NVIDIA Nemotron Mini running on O
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/nemotron-mini-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/nemotron-mini-agent.csv)**
 
 ---
 
@@ -76,7 +78,7 @@ A Python and Streamlit coding tutor that helps you build working applications qu
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/python_coding_microproject.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/python_coding_microproject.csv)**
 
 ---
 
@@ -88,7 +90,7 @@ Chat with image-containing datasets using vision-enabled RAG. Upload images to a
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/vision-chat-agent.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/vision-chat-agent.csv)**
 
 ---
 
@@ -100,7 +102,7 @@ Simulates a Kali Linux terminal environment with common security and system admi
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/kali_linux_shell_simulator.csv)**
+**[Download Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/kali_linux_shell_simulator.csv)**
 
 ---
 

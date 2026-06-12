@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3-admin/advanced-management](gen3-admin/advanced-management).
+
 # Troubleshooting
 
 Find solutions to common Control Panel issues. For general GT AI OS problems, see the main Troubleshooting documentation.
@@ -316,7 +318,7 @@ Contact GT Edge AI support with:
 ### GitHub Issues
 
 For bug reports and feature requests:
-https://github.com/GT-Edge-AI-Internal/GT-2.0/issues
+https://github.com/GT-Edge-AI/GT-AI-OS/issues
 
 Include:
 - GT AI OS version

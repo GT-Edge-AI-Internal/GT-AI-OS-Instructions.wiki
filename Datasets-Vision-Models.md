@@ -1,3 +1,5 @@
+> **Gen 3:** This is a legacy Gen 2 article. For current GT AI OS 3.0 guidance, see [gen3/datasets/uploading](gen3/datasets/uploading).
+
 # Vision Models
 
 Vision models add AI-powered image understanding to your datasets. When a vision model is selected on a dataset, uploaded images are automatically analyzed to generate searchable descriptions — making your image content accessible through conversations with agents.
@@ -121,7 +123,7 @@ This agent is designed to help you analyze, discuss, and ask questions about ima
 
 *Click the below link, and once on the CSV file's github page, click the "Download Raw File" button on the top right of the page to download the Agent Template CSV file.*
 
-**[Download Vision Chat Agent Template](https://github.com/GT-Edge-AI-Internal/GT-AI-OS-Instructions/blob/main/agent-templates/vision-chat-agent.csv)**
+**[Download Vision Chat Agent Template](https://github.com/GT-Edge-AI/GT-AI-OS/blob/main/agent-templates/vision-chat-agent.csv)**
 
 ### How to Use
 
