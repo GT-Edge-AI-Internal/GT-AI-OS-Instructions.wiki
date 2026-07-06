@@ -3,136 +3,89 @@
 ## Start Here
 
 1. Open **Backup & Restore** in the Control Panel sidebar.
-2. In interim builds where `BACKUP_RESTORE_UX_ENABLED` is **false**, expect an **under development** placeholder—the full backup workspace is not yet generally available in the UI.
-3. For disaster recovery today, follow the operator CNPG runbook (`deploy/cnpg/BACKUP-S3-RUNBOOK.md`) and GitOps/`kubectl` procedures rather than waiting on the Control Panel workspace.
-4. When the workspace is enabled in a future release, configure object storage on [Settings](gen3-admin/settings) first, then return here for CNPG schedules and backup catalog actions (see appendix below).
+2. Use the **Object storage** tab (or [Settings](gen3-admin/settings)) to configure your operator-provided S3-compatible bucket. Open the setup runbook for your provider:
+   - [Backblaze B2 Portable Backup Setup](gen3-admin/backblaze-b2-backup-setup)
+   - [Amazon S3 Portable Backup Setup](gen3-admin/aws-s3-backup-setup)
+   - [Local MinIO Portable Backup Setup](gen3-admin/local-minio-backup-setup)
+3. On the **Backup** tab, enable **portable backup automation**, run bucket preflight, and use **Run backup now** for on-demand exports. Scheduled backups produce the same `gt3-portable-backup-v1` tar uploaded to S3 and available for download.
+4. For disaster recovery or GT3→GT3 migration, use the **Restore** tab (workstation upload or S3 fetch). Complete the post-restore checklist after any restore (re-sign-in, API keys, Auth URLs, license verification).
+5. CNPG/Barman physical backup and in-cluster cutover are **not** Control Panel operator UX — they remain GitOps/infra substrate only (`GT_AI_OS_CNPG_RESTORE_API_ENABLED=false` by default).
 
 ## Why this matters
 
-Backup and restore split operator concerns cleanly: reusable object-storage targets live on **Settings**, while CNPG schedules, on-demand runs, and backup catalog/download are intended to live on **Backup & Restore**. Until the Control Panel workspace ships, operators still need a clear DR path outside the placeholder UI.
+Control Panel backup and restore is **portable-format only**: logical PostgreSQL dumps plus a config sidecar in one tar. Object storage targets are configured on **Object storage** (or Settings); schedule, on-demand export, S3 catalog, download, and restore all live on **Backup & Restore** — three tabs, one artifact.
 
-## Details
+## Workspace tabs
 
-`Backup & Restore` is the Gen 3 Control Panel route for CloudNativePG backup automation and object-storage backup browse/download.
-
-### Under development (interim builds)
-
-When `BACKUP_RESTORE_UX_ENABLED` is **false** (current interim posture), the page shows an **under development** placeholder instead of backup tabs and automation controls. The sidebar entry remains visible so operators know the capability is planned; the shipped experience is a status callout, not a working backup console.
-
-Automated backups, database restore, and portable backup workflows are being finished before general availability. Do not assume the placeholder page can configure schedules or download artifacts.
-
-### Operator runbook (available now)
-
-Until the Control Panel workspace is enabled:
-
-1. Configure S3-compatible object storage per `deploy/cnpg/BACKUP-S3-RUNBOOK.md`.
-2. Reconcile CNPG `Cluster` backup settings and `ScheduledBackup` objects through GitOps or `kubectl` in the deployment namespace.
-3. Verify bucket reachability and backup artifacts with operator tooling described in the runbook—not through the Control Panel placeholder.
-
-Restore (temporary recovery clusters, readiness polling, destructive cutover) is **not exposed** in the shipped Control Panel UI even when backup automation code exists behind the feature gate.
-
-### Planned workspace shape
-
-When enabled, the workspace is expected to focus on the **Backup** tab first:
-
-| Tab | Route | Shipped in v1 |
+| Tab | Route | Purpose |
 | --- | --- | --- |
-| Backup | `/dashboard/backup-restore` | Yes — CNPG schedule reconciliation, on-demand backup, catalog browse, tar download |
-| Restore | `/dashboard/backup-restore?tab=restore` | **Not exposed** — deferred |
-| Portable | `/dashboard/backup-restore?tab=portable` | **Not exposed** — deferred |
+| Backup | `/dashboard/backup-restore` | Portable backup schedule, preflight, run-now export, portable S3 catalog and download |
+| Restore | `/dashboard/backup-restore?tab=restore` | Upload archive or restore from S3 (preflight → destructive apply) |
+| Object storage | `/dashboard/backup-restore?tab=object-storage` | Operator S3 bucket settings used by portable backup upload and catalog |
 
-The page description states that bucket endpoints and Kubernetes secret references stay on **Settings**, while this workspace handles CNPG schedules and backup artifacts in object storage.
+Legacy deep links `?tab=portable` and `?tab=cnpg-restore` redirect to **Backup**.
 
 ![Control Panel Backup and Restore workspace tabs](gen3-admin/images/cp-backup-restore.png)
 
-## Appendix: When the workspace is enabled
+## Post-restore checklist
 
-The sections below describe the intended Control Panel workflow once `BACKUP_RESTORE_UX_ENABLED` is **true**. They do not apply while the under-development placeholder is shown.
+Database restore success does **not** restore Kubernetes secrets (`CP_DATA_KEY`, tunnel tokens, backup credentials) or upstream IdP registrations. The Control Panel shows a checklist before destructive portable apply (cross-deployment restores) and after successful restore. Always:
+
+- Sign in again (sessions are cleared on portable apply completion)
+- Verify license and seat counts under Billing
+- Re-enter Control Panel provider API keys and tenant external API keys
+- Confirm Auth issuer URLs, redirect URIs, and SAML ACS match this deployment
+
+See `docs/operations/GT3-BACKUP-RESTORE-VALIDATION.md` in the repository for the full matrix.
 
 ### Backup tab
 
-#### Object storage handoff
+#### Portable backup automation
 
-The **Object storage** card explains that S3-compatible bucket configuration belongs on **Settings**. Use **Open Settings — Object storage** to configure the CNPG/Barman-compatible target before enabling scheduled backups below.
+When enabled, the Control Panel runs scheduled **portable exports** on the six-field cron you configure (UTC). It does **not** reconcile CNPG Barman `ScheduledBackup` resources — those are removed on save when upgrading from older releases.
 
-Object storage fields on Settings include provider (`aws-s3`, `azure-blob-s3`, `gcp-gcs-s3`, `backblaze-b2`, `minio`, `cloudflare-r2`), endpoint, bucket, region, path prefix, secret references, and the **Backups** toggle that marks the target for CNPG use.
-
-#### Database backup automation (CloudNativePG)
-
-When enabled, the Control Panel reconciles CNPG `Cluster` backup settings and `ScheduledBackup` objects in the deployment namespace.
-
-Status badges at the top of the card show:
-
-- **Reconcile** state (ok, error, or not run yet)
-- **Bucket preflight** state (ok, failed, or not run)
-- last reconcile timestamp and error text when present
-- external bucket preflight step details when a preflight has run
-
-##### Schedule and retention
-
-Operators can:
-
-- enable or disable scheduled backups
-- pick schedule presets (hourly, every N hours, daily, weekly, or custom six-field cron)
-- set UTC hour, minute, and weekday for daily/weekly presets
-- edit raw cron directly in advanced mode
-- choose retention quick presets or type a custom Barman-style retention value
-- optionally set endpoint CA secret name and key
-
-##### Cluster scope toggles
-
-- **Admin DB cluster (cnpg-admin)**
-- **Tenant DB cluster (cnpg-tenant)**
-- **Immediate first backup**
-- **Suspend schedule**
+Status badges show reconcile state, bucket preflight, timestamps, and error text.
 
 ##### Actions
 
 | Action | Purpose |
 | --- | --- |
 | Save backup automation | Persists schedule, retention, and scope settings |
-| Run backup now | Triggers an on-demand backup when scheduled backups are enabled |
-| Check bucket (preflight) | Verifies object-storage credentials, reachability, and read/write probes without changing databases |
+| Run backup now | Enqueues portable export (uploads to S3 when bucket settings are complete) |
+| Check bucket (preflight) | Verifies object-storage credentials and S3 probes |
 
-#### Backups in object storage (catalog + download)
+#### Backups in object storage (portable catalog)
 
-After backups land in the configured bucket, super-admins can:
+Super-admins refresh the portable catalog, review rows (`backupSetId`, version, size), and download `gt3-portable-backup-v1` archives. Legacy Barman `base/` prefixes may appear as informational rows only — they are not portable-restorable.
 
-1. **Refresh** the backup catalog for the admin and/or tenant CNPG planes.
-2. Review rows (newest first): timestamps, physical `backupId`, AI OS version, backup set id, and whether the row is present in object storage.
-3. **Download tar** — enqueue an async job that packages the Barman `base/<backupId>/` tree into a `.tar.gz` archive and download it when ready.
+### Restore tab
 
-Tar downloads include base backup files only (not WAL prefixes). Use this for off-site artifact retention or support handoff—not as a substitute for keeping the live bucket layout CNPG expects for recovery.
+Upload a portable tar from your workstation **or** pick a catalog row for S3 fetch. Preflight shows manifest, compatibility warnings (version, cross-deployment identity, legacy sidecar, `CP_DATA_KEY`), then destructive apply. If apply fails mid-way, re-run **full** restore from the same archive (see portable runbook §Partial failure recovery).
 
-### Restore (deferred)
+### Object storage tab
 
-Staged database restore (temporary recovery clusters, readiness polling, destructive cutover) is **not exposed** in the shipped Control Panel even when the Backup tab is enabled. Operators performing disaster recovery should follow `deploy/cnpg/BACKUP-S3-RUNBOOK.md` and GitOps/`kubectl` procedures until the Restore tab ships.
+Configure provider, endpoint, bucket, path prefix, secret references, and **Backups** / **Cold tier** toggles without leaving Backup & Restore.
 
-### Recommended workflow (when enabled)
+## Recommended workflow
 
 #### Routine backup posture
 
-1. Configure object storage on [Settings](gen3-admin/settings).
-2. Enable scheduled backups for the clusters you operate.
+1. Configure object storage (Object storage tab or Settings).
+2. Enable scheduled portable backups for admin + tenant.
 3. Save automation settings and confirm reconcile status is ok.
 4. Run bucket preflight before the first scheduled or on-demand backup.
-5. Periodically run **Run backup now** and confirm new rows appear in **Backups in object storage**.
+5. Periodically run **Run backup now** and confirm new rows appear in the portable catalog.
 
 #### Off-site artifact copy
 
-1. Open the **Backup** tab after a successful on-demand or scheduled backup.
-2. Refresh the catalog and select the desired row.
-3. Download the `.tar.gz` archive and store it per your SSP retention policy.
-
-### Best practices (when enabled)
-
-- Keep object storage and backup automation as separate steps: configure the bucket on Settings, then reconcile schedules here.
-- Run preflight before trusting a new bucket or secret rotation.
-- Use provider-specific endpoint and path-style guidance from the CNPG backup runbook for AWS, Azure Blob S3 interop, and GCP GCS HMAC interop.
-- Treat tar download as an export convenience; the authoritative DR path remains the operator bucket CNPG writes to.
+1. Refresh the catalog after a successful backup.
+2. Download the `.tar.gz` archive and store it per your retention policy.
 
 ## Related pages
 
+- [Backblaze B2 Portable Backup Setup](gen3-admin/backblaze-b2-backup-setup)
+- [Amazon S3 Portable Backup Setup](gen3-admin/aws-s3-backup-setup)
+- [Local MinIO Portable Backup Setup](gen3-admin/local-minio-backup-setup)
 - [Settings](gen3-admin/settings)
 - [Updates](gen3-admin/updates)
 - [Dashboard](gen3-admin/dashboard)
