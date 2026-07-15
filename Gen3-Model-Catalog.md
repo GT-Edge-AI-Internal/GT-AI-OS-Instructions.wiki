@@ -12,6 +12,8 @@
 
 Model Catalog is the read-only inventory of inference models published to your tenant. It helps you confirm which chat, embedding, vision, speech, and image models are available—and which ones are marked as deployment defaults—before you configure [Agents](gen3/agents) or interpret model choices in chat and [GT API](gen3/gt-api/overview).
 
+For **how to use** a specific model in GT AI OS (for example Orpheus vocal directions in **Read aloud**), see [Model Guides](gen3/model-guides). For official vendor specifications and pricing, see [Model Cards](gen3/model-cards).
+
 ## Details
 
 The tenant `Model Catalog` route (`/model-catalog`) lists inference models the deployment exposes to this tenant. The page does not add, remove, or edit models. The hero note states: **Browse only. Catalog changes are made from the control panel.**
@@ -133,6 +135,10 @@ When an agent or chat workflow uses a model, it draws from the tenant inference 
 
 Open Model Catalog and read the **Chat** cell in the default strip, or filter **Default status** to **Defaults only** and look for `Default · Chat` badges.
 
+### Confirm which chat models support Tool use (for Agents)
+
+Scan the **Capabilities** column for **tool use** (or equivalent tools wording). Agents that use datasets (RAG), internet search, image analysis, image generation, or Contextual Memory need a **Text Chat LLM** whose catalog row shows Tool use—and that capability must be enabled on Control Panel **Models → Configured Models**. Models without Tool use can still power basic text-only agents; tool calls will fail if you enable agent tools anyway. See [Building Agents — Text Chat LLM and Tool use](gen3/agents/building#text-chat-llm-and-tool-use).
+
 ### Find all models from one provider
 
 Set **Provider** to that provider and review the table. Use **Model type** if you only need chat or embedding models.
@@ -145,7 +151,8 @@ Sort or scan the **Capabilities** column. Summaries describe input and output mo
 
 - Treat Model Catalog as reference inventory, not a configuration page.
 - Check the default strip when troubleshooting unexpected model behavior in chat or agents.
-- Route catalog changes (new providers, imports, default changes) to Control Panel operators via [Models](gen3-admin/models).
+- Before attaching datasets or Contextual Memory to an agent, confirm the Text Chat LLM row lists tool use (or ask Control Panel to enable **Tool use** on that model).
+- Route catalog changes (new providers, imports, default changes, Tool use flags) to Control Panel operators via [Models](gen3-admin/models).
 - Use filters instead of scrolling when the deployment publishes many models.
 
 ## Related pages

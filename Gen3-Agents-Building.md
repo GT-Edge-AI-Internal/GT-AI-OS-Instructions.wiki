@@ -93,9 +93,9 @@ Templates preload text and defaults only—they do not create datasets or publis
 
 ## Agent capabilities and tools
 
-Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers label deployment defaults as **Default Vision Model**, **Default STT Model**, **Default TTS Model**, **Default Image Generation Model**, and **Default Web Search Model** so you can distinguish platform baselines from explicit per-agent overrides.
+Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers label deployment defaults as **Default LLM**, **Default Vision Model**, **Default STT Model**, **Default TTS Model**, **Default Image Generation Model**, and **Default Web Search Model** so you can distinguish platform baselines from explicit per-agent overrides.
 
-- **Chat Model Settings** — chat model, temperature, system prompt
+- **Chat Model Settings** — **Text Chat LLM**, temperature, system prompt
 - **STT / TTS Settings** — speech input and output models
 - **Vision Settings** — vision model for image understanding
 - **Image Generation Settings** — image creation defaults
@@ -103,6 +103,30 @@ Inside **Agent Configs**, **Agent Settings** uses modality tabs. Model pickers l
 - **Contextual Memory** (when the platform layer is enabled) — per-agent allow gate, default-on for new chats, and default recall scope
 
 ![Web Search Settings tab on agent configuration](gen3/images/agents-web-search-tab.png)
+
+### Text Chat LLM and Tool use
+
+The **Text Chat LLM** field (formerly labeled AI Model) is the agent’s primary chat model for GT Chat. It must be a text-in / text-out chat model — never a web-search backend such as `groq/compound` (those belong under **Web Search Settings**).
+
+**When this agent uses tools, the Text Chat LLM must have Tool use enabled in Control Panel.** Agents call managed tools for many basic jobs, including:
+
+| Capability | How tools are involved |
+| --- | --- |
+| RAG / datasets | `search_datasets` retrieval |
+| Image analysis | `analyze_image` |
+| Internet search | `web_search` |
+| Image generation | `generate_image` |
+| Contextual Memory | `search_agent_memory` (and related memory tools) |
+
+If the selected model does not have **Tool use** enabled on Control Panel **Models → Configured Models**, the agent editor shows a warning with expandable detail (**Why Agents need tool use**). Save is blocked while that agent still requires tools.
+
+**Models that cannot do tool use:** Some LLMs (including many small local models) do not support tool calling. You can still assign them as the Text Chat LLM when the agent has **no** tool-oriented settings (no datasets, web search, MCP-style tools, vision/image/speech tool models, or Contextual Memory). Expect only a basic text conversation. If you enable tools anyway, tool calls will error and results will be mixed.
+
+**Operator checklist**
+
+1. On Control Panel **Models → Configured Models**, open the chat model and enable **Tool use** only when the upstream model truly supports tools.
+2. Prefer a tool-capable Text Chat LLM for any agent that attaches datasets, enables web search, uses multimodal tools, or allows Contextual Memory.
+3. Keep web-search backends off the Text Chat LLM field—enable **Web search access** and let the managed `web_search` tool use the deployment (or per-agent) web search model.
 
 ### Contextual Memory (agent configuration)
 
@@ -118,21 +142,34 @@ Users can still override per conversation from the brain control when memory is 
 
 #### Memory modes and agent identity
 
-Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled:
+Contextual Memory has three layers: **platform** (Control Panel indexing), **agent** (this section), and **per-conversation** (brain control in GT Chat). The active mode for a chat determines what prior threads can be recalled. **Audience scope is explicit in the mode**—self-only modes always filter to the current user; cross-user recall requires group or all-users modes (role-gated).
 
-| Per-chat scope (brain control) | What gets recalled | Agent identity note |
+| Role | Per-chat scope options (when memory is on) |
+| --- | --- |
+| **Tenant user** | Memory off; **Just this agent**; **All my conversations** (self only) |
+| **Tenant manager** (no managed groups) | Same as tenant user |
+| **Tenant manager** (managed groups) | Above plus **Selected groups** (multi-select managed groups) |
+| **Tenant owner** | Above plus **Selected groups** (any tenant group) and **All users** |
+
+| Per-chat scope | What gets recalled | Agent identity note |
 | --- | --- | --- |
-| **Memory off** (current chat only) | Only messages in the open thread | No cross-thread recall; the chat agent uses this conversation's history only. |
-| **Just conversations with this agent** | Prior chats the user had with **this same agent** | Assistant lines in recalled excerpts are that agent's prior replies. |
-| **All my conversations** | Prior chats across **every agent** the user has used | Excerpts cite **agent name • conversation title • date**. A chat agent must **not** treat assistant replies from another agent's citation as its own prior behavior—the cited agent name identifies who the user was talking to. |
+| **Memory off** | Only the open thread | No cross-thread recall. |
+| **Just conversations with this agent** | User's prior chats with **this agent** only | Assistant lines in hits are that agent's prior replies. |
+| **All my conversations** | User's prior chats across **every agent** they use | Cross-agent citations must name the cited agent. |
+| **Selected groups** | Conversations in chosen group(s) where `conversation.group_id` matches and the message owner is a **group member** | May include other users' threads; citations name agent • title • date. |
+| **All users** (owner only) | All tenant users' conversations | Tenant-wide; citations name agent • title • date. |
 
-GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled. Operators configuring agents should match default scope to the job: use **Just conversations with this agent** for specialized assistants; use **All my conversations** only when cross-agent continuity is worth the attribution risk.
+Managers **do not** gain cross-user recall via user delegation (`managed_by_user_id`); group governance (`teams.is_managed`, `manager_user_id`, `group_members`) is the only manager-mediated path.
+
+GT Chat injects **ACTIVE CHAT CONTEXT** at runtime so the model knows which agent it is and which memory scope is enabled.
+
+**GT Helper** uses automatic widest recall per role (no brain control): tenant user → all my conversations; tenant manager → my conversations plus managed-group conversations; tenant owner → all tenant conversations.
 
 GT Helper and tenant chat agents are separate surfaces—memory about product coaching in GT Helper is not the same as memory from a tenant chat agent unless the citation says so.
 
 ### Managed chat tools (tenant UI)
 
-Gen 3 exposes a fixed set of **managed** tools the chat model may call during **GT Chat**. The agent configuration UI does **not** expose arbitrary MCP integration pickers—operators tune behavior through datasets, modality tabs, and web search gates below.
+Gen 3 exposes a fixed set of **managed** tools the chat model may call during **GT Chat**. The agent configuration UI does **not** expose arbitrary MCP integration pickers—operators tune behavior through datasets, modality tabs, and web search gates below. The **Text Chat LLM** must have Control Panel **Tool use** enabled whenever these tools (or Contextual Memory search) can run—see [Text Chat LLM and Tool use](#text-chat-llm-and-tool-use).
 
 | Tool | When the model uses it | Operator notes |
 | --- | --- | --- |
@@ -140,6 +177,7 @@ Gen 3 exposes a fixed set of **managed** tools the chat model may call during **
 | `analyze_image` | Direct vision review of images already stored in scoped datasets. | Requires vision model configuration and image-bearing documents. |
 | `generate_image` | Create a new image from a text prompt using agent or deployment image-generation defaults. | Requires image generation model configuration. |
 | `web_search` | Live public-web research through the deployment or agent web search model. | Requires deployment web search model configuration and agent **Web search access** set to **Enabled** (below). Separate from dataset retrieval. |
+| Contextual Memory tools | Recall prior conversation context when memory is allowed for the agent and enabled in the chat. | Requires platform Contextual Memory, agent allow, and a tool-use Text Chat LLM. |
 
 **No MCP executable tools in the agent builder:** Unlike legacy flows that surfaced configurable MCP integration ids in the UI, Gen 3 tenant agent configuration does not let operators attach arbitrary MCP servers. Managed tools above are executed by the platform when policy and model capabilities allow.
 
@@ -160,7 +198,7 @@ During streaming replies, **GT Chat** surfaces tool activity on the assistant me
 
 1. Give the agent a clear name that reflects the work it should do.
 2. Write instructions that define the job, constraints, and expected style.
-3. Choose the appropriate model or runtime configuration.
+3. Choose a **Text Chat LLM** that matches the job—and ensure Control Panel **Tool use** is enabled on that model whenever the agent will use datasets, web search, multimodal tools, or Contextual Memory.
 4. Attach only the datasets that should travel with the agent by default.
 5. Configure modality and web search tabs when the job needs vision, speech, images, or public-web research.
 6. Save the agent.
